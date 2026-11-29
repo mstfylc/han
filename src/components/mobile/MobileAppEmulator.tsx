@@ -197,23 +197,23 @@ export function MobileAppEmulator({ lang }: { lang: Lang }) {
         </div>
 
         {/* Active Emulator App Header */}
-        <div style={sx("flex:none;padding:10px 14px;background:var(--surface-card);border-bottom:1px solid var(--border-default);display:flex;align-items:center;justify-content:space-between")}>
-          <div style={sx("display:flex;align-items:center;gap:6px")}>
-            <span className="han-display" style={sx("font-size:18px;font-weight:700;color:var(--color-primary)")}>HAN</span>
-            <span style={sx("font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--color-accent-soft);color:var(--color-accent)")}>
+        <div style={sx("flex:none;padding:8px 10px;background:var(--surface-card);border-bottom:1px solid var(--border-default);display:flex;align-items:center;justify-content:space-between;gap:6px")}>
+          <div style={sx("display:flex;align-items:center;gap:5px;flex:none")}>
+            <span className="han-display" style={sx("font-size:16px;font-weight:700;color:var(--color-primary)")}>HAN</span>
+            <span style={sx("font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;background:var(--color-accent-soft);color:var(--color-accent)")}>
               {screen.toUpperCase()}
             </span>
           </div>
-          <div style={sx("display:flex;gap:4px")}>
+          <div data-han-nav="1" style={sx("display:flex;gap:3px;overflow-x:auto;max-width:100%;padding-bottom:1px")}>
             {(["home", "map", "search", "plan", "shop", "work"] as EmuScreen[]).map((sc) => (
               <button
                 key={sc}
                 type="button"
                 onClick={() => setScreen(sc)}
                 style={sx(
-                  "height:24px;padding:0 7px;border-radius:6px;border:1px solid " +
+                  "flex:none;height:23px;padding:0 6px;border-radius:6px;border:1px solid " +
                     (screen === sc ? "var(--color-primary);background:var(--color-primary);color:#fff" : "var(--border-default);background:var(--surface-muted);color:var(--text-muted)") +
-                    ";font-family:inherit;font-size:10.5px;font-weight:700;cursor:pointer",
+                    ";font-family:inherit;font-size:10px;font-weight:700;cursor:pointer",
                 )}
               >
                 {sc}

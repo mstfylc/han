@@ -105,7 +105,13 @@ export default function BazaarLifePage() {
           <Button color="accent" size="md" onClick={() => router.push("/harita?poi=mola")}>
             {pk({ tr: "☕ Kahve & Mola Noktalarını Haritada Gör", en: "☕ Open Coffee Breaks on Map" }, lang)}
           </Button>
-          <Button variant="outline" color="secondary" size="md" onClick={() => router.push("/etkinlik")}>
+          <Button
+            variant="outline"
+            color="secondary"
+            size="md"
+            style={{ color: "#fff", borderColor: "rgba(255,255,255,0.42)", background: "rgba(255,255,255,0.10)" }}
+            onClick={() => router.push("/etkinlik")}
+          >
             {pk({ tr: "📅 Bu Haftaki Etkinlikler", en: "📅 Events This Week" }, lang)}
           </Button>
         </div>

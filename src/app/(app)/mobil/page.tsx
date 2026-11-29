@@ -67,7 +67,13 @@ export default function MobilePwaPage() {
           <Button color="accent" size="lg" iconStart="download" onClick={() => void handleInstallClick()}>
             {pk({ tr: "📲 Uygulamayı Kur (PWA)", en: "📲 Install App (PWA)" }, lang)}
           </Button>
-          <Button variant="outline" color="secondary" size="md" onClick={() => router.push("/harita")}>
+          <Button
+            variant="outline"
+            color="secondary"
+            size="md"
+            style={{ color: "#fff", borderColor: "rgba(255,255,255,0.42)", background: "rgba(255,255,255,0.10)" }}
+            onClick={() => router.push("/harita")}
+          >
             {pk({ tr: "🗺️ Canlı 3B Haritayı Aç", en: "🗺️ Open Live 3D Map" }, lang)}
           </Button>
         </div>

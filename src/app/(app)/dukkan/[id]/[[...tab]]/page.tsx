@@ -629,7 +629,11 @@ function ProductsTab({
                 <div key={i} style={sx("display:flex;align-items:center;gap:10px;background:var(--surface-card);padding:12px 14px")}>
                   <div style={sx("flex:1;min-width:0")}>
                     <div style={sx("font-size:14.5px;font-weight:600;color:var(--text-heading);text-wrap:pretty")}>{tx(p, lang)}</div>
-                    {p.unit && <div style={sx("font-size:12px;color:var(--text-muted);margin-top:2px")}>{p.unit}</div>}
+                    {p.unit && (
+                      <div style={sx("font-size:12px;color:var(--text-muted);margin-top:2px")}>
+                        {((D.L[lang] || D.L.tr) as Record<string, string>)[String(p.unit)] || p.unit}
+                      </div>
+                    )}
                   </div>
                   <div style={sx("flex:none;text-align:end")}>
                     <div style={sx("font-size:15px;font-weight:700;color:var(--color-primary)")}>{money(value ?? null)}</div>

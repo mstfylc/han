@@ -103,7 +103,13 @@ export default function CampaignsPage() {
             <Button color="accent" size="md" onClick={() => router.push("/plan")}>
               {pk({ tr: "Rotamı Aç", en: "Open My Route" }, lang)}
             </Button>
-            <Button variant="outline" color="secondary" size="md" onClick={() => router.push("/esnaf/yonet")}>
+            <Button
+              variant="outline"
+              color="secondary"
+              size="md"
+              style={{ color: "#fff", borderColor: "rgba(255,255,255,0.42)", background: "rgba(255,255,255,0.10)" }}
+              onClick={() => router.push("/esnaf/yonet")}
+            >
               {pk({ tr: "Esnaf 30 sn Kampanya Aç", en: "Publish 30s Deal" }, lang)}
             </Button>
           </div>

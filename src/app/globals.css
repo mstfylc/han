@@ -294,9 +294,9 @@ textarea {
     font-size: 16px !important;
   }
 
-  /* Keep Toast above the 60px Bottom Tab Bar */
+  /* Keep Toast cleanly above the 58px Bottom Dock AND LiveWalkBar */
   .mttoast {
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(134px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   /* Turn side Drawers into native-feeling bottom sheets on phones */

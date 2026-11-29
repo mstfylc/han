@@ -78,10 +78,13 @@ export function classifyCampaignTier(c: Record<string, unknown>): CampaignTier {
   if (c.tier === "merchant" || c.tier === "han" || c.tier === "venue") {
     return c.tier;
   }
-  if (c.store) return "merchant";
-  const area = String(c.area || "").toLowerCase();
-  if (area.includes("sirkeci") || area.includes("eminonu")) return "venue";
-  return "han";
+  const tag = String(c.tagTr || "").toLowerCase();
+  const title = String(c.tr || "").toLowerCase();
+  if (title.includes("kargo") || tag.includes("turist") || String(c.area || "").includes("sirkeci")) {
+    return "venue";
+  }
+  if (!c.store || tag.includes("santral han")) return "han";
+  return "merchant";
 }
 
 export function daysLeftForCampaign(untilLabel: string): number | null {
