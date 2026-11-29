@@ -17,8 +17,8 @@ export interface ThemeDefinition {
 }
 
 export const THEMES: ThemeDefinition[] = [
+  { id: "han", title: "HAN", desc: "Saf Beyaz · İznik & Lal", primary: "#1B4D7A", accent: "#B8293D" },
   { id: "uyanik", title: "Uyanık", desc: "Lacivert + turuncu · kanonik", primary: "#1F3864", accent: "#E08A2B" },
-  { id: "han", title: "HAN", desc: "Lacivert + altın · han keşif", primary: "#14304F", accent: "#C9A227" },
   { id: "mansis", title: "Mansis", desc: "Navy + cyan · premium SaaS", primary: "#0A6EEB", accent: "#0EA0BE" },
   { id: "okyanus", title: "Okyanus", desc: "Teal + mercan · örnek", primary: "#0F6E78", accent: "#F2674B" },
 ];
@@ -32,7 +32,7 @@ export function readThemePref(): ThemePref {
   const v = readKey<{ theme?: string; dark?: boolean }>(THEME_KEY, {});
   const valid = THEMES.find((t) => t.id === v.theme);
   return {
-    theme: valid ? valid.id : "uyanik",
+    theme: valid ? valid.id : "han",
     dark: !!v.dark,
   };
 }
@@ -54,7 +54,7 @@ export function saveThemePref(theme: BrandThemeId, dark: boolean) {
 }
 
 export function useThemePref() {
-  const [pref, setPref] = useState<ThemePref>({ theme: "uyanik", dark: false });
+  const [pref, setPref] = useState<ThemePref>({ theme: "han", dark: false });
 
   useEffect(() => {
     const initial = readThemePref();

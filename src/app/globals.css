@@ -10,21 +10,21 @@
 @import "../styles/tokens/spacing.css";
 @import "../styles/tokens/base.css";
 
-/* ── HAN 2.0 Unified Semantic Tokens (4 Brand Themes × Light/Dark) ──────── */
+/* ── HAN Unified Design System Tokens (Saf Beyaz · İznik & Lal) ───────── */
 :root {
-  --surface-glass: color-mix(in srgb, var(--surface-card) 86%, transparent);
+  --surface-glass: rgba(255, 255, 255, 0.92);
   --surface-elevated: var(--surface-card);
-  --shadow-float: 0 12px 32px rgba(15, 23, 42, 0.14);
-  --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.045);
-  --radius-card: 16px;
+  --shadow-float: 0 14px 36px rgba(17, 19, 21, 0.14);
+  --shadow-card: 0 2px 10px rgba(17, 19, 21, 0.045);
+  --radius-card: 18px;
   --radius-pill: 999px;
-  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dark {
-  --surface-glass: color-mix(in srgb, var(--surface-card) 82%, transparent);
-  --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.42);
-  --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.24);
+  --surface-glass: rgba(20, 22, 28, 0.90);
+  --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.28);
 }
 
 /* Smooth 3D Isometric Floor Plan View (respects prefers-reduced-motion) */
@@ -47,14 +47,37 @@
   }
 }
 
+.han-display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 48;
+  letter-spacing: -0.02em;
+}
+
 .han-card-lift {
-  transition: transform 0.22s var(--ease-spring), box-shadow 0.22s var(--ease-spring), border-color 0.2s ease;
+  transition: transform 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-spring), border-color 0.2s ease;
 }
 
 .han-card-lift:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-float);
   border-color: var(--color-primary);
+}
+
+.han-media-zoom {
+  transition: transform 0.45s var(--ease-spring);
+}
+
+.han-card-lift:hover .han-media-zoom {
+  transform: scale(1.035);
+}
+
+.han-floating-bar {
+  transition: border-color 0.2s ease, box-shadow 0.25s var(--ease-spring);
+}
+
+.han-floating-bar:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-transparent), var(--shadow-float);
 }
 
 html,

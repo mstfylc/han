@@ -204,61 +204,57 @@
 }
 
 /* ============================================================
-   HAN — lacivert + altın (Tahtakale han keşif ürünü)
-   Marka katmanı: primary #14304F yapısal, accent #C9A227 yalnızca CTA.
-   Uyanık turuncusu HAN'da kullanılmaz — accent zinciri doğrudan set
-   edilir, --color-orange'a alias bırakılmaz.
-   NOT: alıcı arayüzü (A) için dark varyant ÜRETİLMEZ (dış mekân, güneş).
-   Dark satırı yalnızca esnaf/saha/yönetim panelleri (B/C/D) içindir.
+   HAN — Saf Beyaz · İznik Kobalt & Kapalıçarşı Lal (Varsayılan)
+   Marka katmanı: primary #1b4d7a İznik Kobalt, accent #b8293d Lal.
+   Koyu mod (Obsidian): #6ba3d6 + #e04f64.
    ============================================================ */
 [data-theme="han"] {
-  --color-primary:             #14304f;
-  --color-primary-active:      #0f2439;
-  --color-primary-soft:        #e8edf3;
-  --color-primary-accent:      #0b1a2b;
-  --surface-brand:             #0b1a2b;
+  --color-primary:             #1b4d7a;
+  --color-primary-active:      #13395c;
+  --color-primary-soft:        #eef4fa;
+  --color-primary-accent:      #102030;
+  --surface-brand:             #102030;
   --color-primary-inverse:     #ffffff;
-  --color-primary-transparent: rgba(20,48,79,0.20);
+  --color-primary-transparent: rgba(27,77,122,0.18);
 
-  --color-orange:              #c9a227;
-  --color-orange-active:       #a8851c;
-  --color-orange-soft:         #faf3e0;
-  --color-orange-light:        #faf3e0;
-  --color-orange-transparent:  rgba(201,162,39,0.20);
-  --color-accent:              #c9a227;
-  --color-accent-active:       #a8851c;
-  --color-accent-soft:         #faf3e0;
-  --color-accent-transparent:  rgba(201,162,39,0.20);
-  --color-accent-accent:       #7d6314;
-  --color-accent-inverse:      #0b1a2b;
+  --color-orange:              #b8293d;
+  --color-orange-active:       #961f30;
+  --color-orange-soft:         #fdf0f2;
+  --color-orange-light:        #fdf0f2;
+  --color-orange-transparent:  rgba(184,41,61,0.18);
+  --color-accent:              #b8293d;
+  --color-accent-active:       #961f30;
+  --color-accent-soft:         #fdf0f2;
+  --color-accent-transparent:  rgba(184,41,61,0.18);
+  --color-accent-accent:       #7a1826;
+  --color-accent-inverse:      #ffffff;
 
-  --text-link:                 #14304f;
-  --ring-primary:              rgba(20,48,79,0.20);
+  --text-link:                 #1b4d7a;
+  --ring-primary:              rgba(27,77,122,0.20);
 }
-/* B / C / D panelleri için — A arayüzünde kullanılmaz */
 [data-theme="han"].dark {
-  --color-primary:             #4a6f9e;
-  --color-primary-active:      #5f83b1;
-  --color-primary-soft:        #16223a;
-  --color-primary-accent:      #bdcbe0;
-  --surface-brand:             #091524;
+  --color-primary:             #6ba3d6;
+  --color-primary-active:      #84b4e0;
+  --color-primary-soft:        #152538;
+  --color-primary-accent:      #c6dff5;
+  --surface-brand:             #0c1829;
   --color-primary-inverse:     #ffffff;
-  --color-primary-transparent: rgba(74,111,158,0.24);
+  --color-primary-transparent: rgba(107,163,214,0.24);
 
-  --color-orange:              #d4b23f;
-  --color-orange-active:       #c9a227;
-  --color-orange-soft:         #262008;
-  --color-orange-light:        #262008;
-  --color-orange-transparent:  rgba(212,178,63,0.24);
-  --color-accent:              #d4b23f;
-  --color-accent-active:       #c9a227;
-  --color-accent-soft:         #262008;
-  --color-accent-transparent:  rgba(212,178,63,0.24);
-  --color-accent-accent:       #e0c66a;
-  --color-accent-inverse:      #0b1a2b;
+  --color-orange:              #e04f64;
+  --color-orange-active:       #eb6b7d;
+  --color-orange-soft:         #2e151a;
+  --color-orange-light:        #2e151a;
+  --color-orange-transparent:  rgba(224,79,100,0.24);
+  --color-accent:              #e04f64;
+  --color-accent-active:       #eb6b7d;
+  --color-accent-soft:         #2e151a;
+  --color-accent-transparent:  rgba(224,79,100,0.24);
+  --color-accent-accent:       #ff8fa0;
+  --color-accent-inverse:      #ffffff;
 
-  --text-link:                 #4a6f9e;
-  --ring-primary:              rgba(74,111,158,0.24);
+  --text-link:                 #6ba3d6;
+  --ring-primary:              rgba(107,163,214,0.24);
 }
 
 /* ============================================================

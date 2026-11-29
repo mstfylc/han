@@ -17,22 +17,21 @@ import { pathOfSection, sectionOf, shareUrl } from "@/lib/routes";
 import { sx } from "@/lib/sx";
 import { THEMES, type BrandThemeId, useThemePref } from "@/lib/theme";
 import { useApp } from "@/state/AppState";
+import { LiveWalkBar } from "@/components/mobile/LiveWalkBar";
+import { InstallAppSheet } from "@/components/mobile/InstallAppSheet";
 
-interface BeforeInstallPromptEvent extends Event {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
-}
-
-/** Section pill. Compact screens lose a little padding, never a section. */
+/** Section pill. Active desktop section shows an accent bottom border (Saf Beyaz · İznik & Lal). */
 const navBtn = (on: boolean, compact: boolean) =>
-  "flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 " +
+  "flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 " +
   (compact ? "11px" : "14px") +
   ";border-radius:8px;font-family:inherit;font-size:" +
-  (compact ? "14px" : "14.5px") +
-  ";font-weight:600;cursor:pointer;white-space:nowrap;border:1px solid " +
+  (compact ? "13.5px" : "14px") +
+  ";font-weight:" +
+  (on ? "800" : "600") +
+  ";cursor:pointer;white-space:nowrap;border:1px solid " +
   (on
-    ? "#fff;background:#fff;color:var(--surface-brand, #14233f)"
-    : "transparent;background:rgba(255,255,255,.10);color:rgba(255,255,255,.86)");
+    ? "#fff;background:#fff;color:var(--surface-brand, #102030);border-bottom:2.5px solid var(--color-accent)"
+    : "transparent;background:rgba(255,255,255,.10);color:rgba(255,255,255,.88)");
 
 const selStyle =
   "flex:none;height:32px;max-width:132px;padding:0 8px;border-radius:8px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff";
@@ -57,8 +56,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [doorOpen, setDoorOpen] = useState(false);
   const [listening, setListening] = useState(false);
-  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [iosHintOpen, setIosHintOpen] = useState(false);
+  const [installSheetOpen, setInstallSheetOpen] = useState(false);
 
   // Quick door/QR jumper state
   const [qPlace, setQPlace] = useState("santral");
@@ -79,18 +77,12 @@ export function Shell({ children }: { children: ReactNode }) {
     html.dir = dirOf(lang);
   }, [lang]);
 
-  // Register Service Worker (/sw.js) for offline floor plans & capture PWA install prompt
+  // Register Service Worker (/sw.js) for offline floor plans
   useEffect(() => {
     if (typeof window === "undefined") return;
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
-    const onBeforeInstall = (e: Event) => {
-      e.preventDefault();
-      setInstallPrompt(e as BeforeInstallPromptEvent);
-    };
-    window.addEventListener("beforeinstallprompt", onBeforeInstall);
-    return () => window.removeEventListener("beforeinstallprompt", onBeforeInstall);
   }, []);
 
   const planCount = (state.buyList || []).length + (state.evPlan || []).length;
@@ -233,15 +225,10 @@ export function Shell({ children }: { children: ReactNode }) {
     }
   }, [lang, router, toast]);
 
-  const handleInstallPwa = useCallback(async () => {
-    if (installPrompt) {
-      await installPrompt.prompt();
-      setInstallPrompt(null);
-      setMenuOpen(false);
-      return;
-    }
-    setIosHintOpen((v) => !v);
-  }, [installPrompt]);
+  const handleInstallPwa = useCallback(() => {
+    setMenuOpen(false);
+    setInstallSheetOpen(true);
+  }, []);
 
   const modeOpts = [
     { id: "ikisi", label: F(lang, "all") },
@@ -265,9 +252,9 @@ export function Shell({ children }: { children: ReactNode }) {
   const wLangLabel = ({ tr: "Dil", en: "Language", ru: "Язык", ar: "اللغة" } as Record<string, string>)[lang];
 
   const hdrStyle = isPhone
-    ? "max-width:1480px;margin:0 auto;padding:0 12px;height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px"
+    ? "max-width:1480px;margin:0 auto;padding:0 12px;height:54px;display:flex;align-items:center;justify-content:space-between;gap:8px"
     : "max-width:1480px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:16px;" +
-      (twoRow ? "flex-wrap:wrap;padding-top:8px;padding-bottom:8px;row-gap:8px" : "height:58px");
+      (twoRow ? "flex-wrap:wrap;padding-top:8px;padding-bottom:8px;row-gap:8px" : "height:66px");
 
   const hdrCtlStyle = twoRow
     ? "order:3;flex:1 1 100%;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap"
@@ -300,7 +287,7 @@ export function Shell({ children }: { children: ReactNode }) {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/assets/han-mark.svg" alt="" width={28} height={28} style={sx("display:block;border-radius:8px")} />
-            <span style={sx("font-size:19px;font-weight:800;color:#fff;letter-spacing:.02em")}>HAN</span>
+            <span className="han-display" style={sx("font-size:21px;font-weight:700;color:#fff;letter-spacing:.01em")}>HAN</span>
           </button>
 
           {isPhone ? (
@@ -583,12 +570,15 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </footer>
 
-      {/* Mobile Fixed Bottom Navigation Bar (< 768px) */}
+      {/* Live Walk Floating Bar above Mobile Dock */}
+      {isPhone && !pathname.startsWith("/tarif/") && <LiveWalkBar />}
+
+      {/* Mobile Fixed Frosted Bottom Dock (< 768px) */}
       {isPhone && (
         <nav
           aria-label={lang === "tr" ? "Mobil alt gezinme" : "Mobile bottom navigation"}
           style={sx(
-            "position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(5,1fr);height:calc(62px + env(safe-area-inset-bottom, 0px));padding-bottom:env(safe-area-inset-bottom, 0px);background:var(--surface-card);border-top:1px solid var(--border-strong);box-shadow:0 -6px 24px rgba(15,23,42,.10)",
+            "position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(5,1fr);height:calc(58px + env(safe-area-inset-bottom, 0px));padding-bottom:env(safe-area-inset-bottom, 0px);background:var(--surface-glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border-default);box-shadow:0 -6px 24px rgba(17,19,21,.08)",
           )}
         >
           {bottomTabs.map((t) => {
@@ -606,7 +596,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 {on && (
                   <span
                     style={sx(
-                      "position:absolute;top:0;width:28px;height:3px;border-radius:0 0 4px 4px;background:var(--color-accent)",
+                      "position:absolute;top:0;width:28px;height:2.5px;border-radius:0 0 4px 4px;background:var(--color-accent)",
                     )}
                   />
                 )}
@@ -871,15 +861,6 @@ export function Shell({ children }: { children: ReactNode }) {
             >
               {lang === "tr" ? "📲 Ana Ekrana Ekle (Çevrimdışı Kat Planı)" : "📲 Add to Home Screen (Offline Ready)"}
             </Button>
-            {iosHintOpen && (
-              <div style={sx("margin-top:4px")}>
-                <Alert color="info" variant="light" title={lang === "tr" ? "Telefonunuza Uygulama Olarak Kurun" : "Install as Mobile App"}>
-                  {lang === "tr"
-                    ? "Tarayıcınızın altındaki 'Paylaş' (↑) veya sağ üstteki (⋮) menüsünden 'Ana Ekrana Ekle' seçeneğine dokunun. Santral Han A ve B kat planları telefonunuza indirilir ve han içinde internet çekmese bile çevrimdışı açılır."
-                    : "Tap 'Share' (↑) or browser menu (⋮) and choose 'Add to Home Screen'. Floor plans are cached for offline use inside stone hans."}
-                </Alert>
-              </div>
-            )}
           </div>
 
           {/* Esnaf, B2B Teklifler & Yönetim Girişi (Bottom of Drawer) */}
@@ -994,6 +975,12 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
         </div>
       </Drawer>
+
+      <InstallAppSheet
+        open={installSheetOpen}
+        onClose={() => setInstallSheetOpen(false)}
+        lang={lang}
+      />
 
       <Toast message={state.toast} tone="primary" />
     </div>

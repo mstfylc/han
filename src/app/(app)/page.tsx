@@ -26,7 +26,12 @@ import type { Lang } from "@/data/types";
 import { Button, Icon, Input } from "@/ds";
 import { ImageSlot } from "@/components/ImageSlot";
 import { StoreCard } from "@/components/StoreCard";
+import { BazaarMapCockpit } from "@/components/home/BazaarMapCockpit";
+import { BenchShowcase } from "@/components/home/BenchShowcase";
+import { DistrictCompass } from "@/components/home/DistrictCompass";
+import { HomeEcosystemBand } from "@/components/home/HomeEcosystemBand";
 import { F, W } from "@/lib/copy";
+import type { QuickPlanGoal } from "@/lib/ecosystem";
 import { chevron, convert, num, tonePair, tx, loc } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import { catPhoto, medStyle, monoStyle, priceOf, shopsIn, storePhoto, whereOf } from "@/lib/shop";
@@ -37,9 +42,44 @@ import { useApp } from "@/state/AppState";
 const pk = (o: Record<string, string>, lang: Lang) => o[lang] || o.tr;
 
 export default function DiscoverPage() {
-  const { state, save } = useApp();
+  const { state, save, toast } = useApp();
   const router = useRouter();
   const { lang, mode, currency } = state;
+
+  const startQuickGoalRoute = (goal: QuickPlanGoal) => {
+    const tripId = "home_" + Date.now();
+    const newTrip = {
+      id: tripId,
+      name: tx(goal.title, lang),
+      day: "today",
+      start: 10,
+      hours: goal.hours,
+      intent: (goal.mode === "toptan" ? "is" : "gez") as "is" | "gez",
+      carry: "el",
+      items: goal.stops.map((s, idx) => ({
+        id: `${tripId}_${idx}`,
+        name: s.name,
+        qty: s.qty,
+        target: s.target || "",
+      })),
+      done: [],
+      phase: "rota" as const,
+    };
+    save({
+      mode: goal.mode,
+      trips: [newTrip, ...(state.trips || []).slice(0, 4)],
+      tripId,
+      buyList: newTrip.items,
+    });
+    toast(pk({ tr: "Rota başlatıldı — Plan açılıyor", en: "Route started — opening Plan" }, lang));
+    router.push(href.plan());
+  };
+
+  const addBenchToRoute = (storeName: string, storeId: string) => {
+    const next = (state.buyList || []).concat([{ id: "b_" + storeId + "_" + Date.now(), name: storeName, qty: "1", target: "" }]);
+    save({ buyList: next });
+    toast(pk({ tr: `${storeName} rotaya eklendi`, en: `${storeName} added to route` }, lang));
+  };
   const [q, setQ] = useState("");
   const [activeHanId, setActiveHanId] = useState<string>("santral");
 
@@ -374,7 +414,7 @@ export default function DiscoverPage() {
             </span>
           </div>
 
-          <h1 style={sx("font-size:clamp(26px, 3.2vw, 38px);font-weight:700;color:#fff;letter-spacing:-.025em;line-height:1.12;margin-top:14px;max-width:20ch;text-wrap:pretty")}>
+          <h1 className="han-display" style={sx("font-size:clamp(28px, 3.4vw, 42px);font-weight:700;color:#fff;letter-spacing:-.025em;line-height:1.1;margin-top:14px;max-width:20ch;text-wrap:pretty")}>
             {pk({
               tr: "Hangi hana, hangi kata, hangi kapıya gideceğinizi söyleriz",
               en: "We tell you which han, which floor, which door",
@@ -393,7 +433,8 @@ export default function DiscoverPage() {
           </p>
 
           <form
-            style={sx("display:flex;flex-wrap:wrap;gap:9px;margin-top:22px;max-width:740px;min-width:0;width:100%")}
+            className="han-floating-bar"
+            style={sx("display:flex;flex-wrap:wrap;gap:9px;margin-top:22px;max-width:740px;min-width:0;width:100%;border-radius:14px")}
             onSubmit={(e) => { e.preventDefault(); goSearch(); }}
           >
             <div style={sx("flex:1 1 220px;min-width:0")}>
@@ -779,6 +820,43 @@ export default function DiscoverPage() {
           ))}
         </div>
       </section>
+
+      {/* ── AI Studio Kokpit & Vitrin Akışı ───────────────────────────────── */}
+      <BazaarMapCockpit lang={lang} liveOpen={live.open} liveSub={live.sub} />
+
+      <BenchShowcase
+        section="bench"
+        lang={lang}
+        mode={mode}
+        currency={currency}
+        onOpenStore={(id) => router.push(href.store(id))}
+        onAddBenchToRoute={addBenchToRoute}
+        onRequestQuote={(name) => router.push("/isler/talep?q=" + encodeURIComponent(name))}
+      />
+
+      <DistrictCompass
+        lang={lang}
+        onSelectArea={(areaId) => router.push("/ara?semt=" + encodeURIComponent(areaId))}
+        onOpenAllSearch={() => router.push(href.search())}
+      />
+
+      <BenchShowcase
+        section="routes"
+        lang={lang}
+        mode={mode}
+        currency={currency}
+        onStartRoute={startQuickGoalRoute}
+      />
+
+      <HomeEcosystemBand lang={lang} mode={mode} />
+
+      <BenchShowcase
+        section="hidden"
+        lang={lang}
+        mode={mode}
+        currency={currency}
+        onOpenPoiMap={(url) => router.push(url)}
+      />
 
       {/* ── where you left off ───────────────────────────────────────────── */}
       <section style={sx("margin-top:20px")}>

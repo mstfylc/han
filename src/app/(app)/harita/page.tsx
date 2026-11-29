@@ -19,7 +19,9 @@ const Map3D = dynamic(() => import("@/components/Map3D"), {
 import * as SC from "@/data/han-scale";
 import type { Lang } from "@/data/types";
 import { Alert, Button, EmptyState, Icon } from "@/ds";
+import { MapBottomSheet } from "@/components/mobile/MapBottomSheet";
 import { F, W } from "@/lib/copy";
+import type { SheetSnap } from "@/lib/mobileState";
 import { num, tx } from "@/lib/i18n";
 import { pagePad } from "@/lib/layout";
 import { buildPlan, serializeRoutePts } from "@/lib/planEngine";
@@ -60,7 +62,7 @@ function MapScreen() {
   const frame = useRef<HTMLIFrameElement | null>(null);
   const [focus, setFocus] = useState<string | null>(null);
   const [box, setBox] = useState<string[] | null>(null);
-  const [mobileTab, setMobileTab] = useState<"map" | "list">("map");
+  const [sheetSnap, setSheetSnap] = useState<SheetSnap>("half");
   const [geofenceHan, setGeofenceHan] = useState<{ id: string; name: string; dist: number } | null>(null);
   const [poiFilter, setPoiFilter] = useState<"all" | SC.ServicePoiKind | "eczane" | null>(() => {
     if (
@@ -334,7 +336,7 @@ function MapScreen() {
             size="md"
             iconStart="locate"
             onClick={() => {
-              setMobileTab("map");
+              setSheetSnap("peek");
               post({ kind: "locate" });
             }}
           >
@@ -469,7 +471,7 @@ function MapScreen() {
                   key={poi.id}
                   onClick={() => {
                     setActivePoiId(poi.id);
-                    setMobileTab("map");
+                    setSheetSnap("peek");
                     frame.current?.contentWindow?.postMessage(
                       { source: "han-web", kind: "focus-poi", poi },
                       "*",
@@ -566,56 +568,119 @@ function MapScreen() {
         )}
       </section>
 
-      {/* Mobile Segmented Switcher: Harita vs Liste */}
-      {isPhone && (
-        <div style={sx("display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px;padding:4px;border-radius:11px;background:var(--surface-muted);border:1px solid var(--border-strong)")}>
-          <button
-            type="button"
-            onClick={() => setMobileTab("map")}
-            style={sx(
-              "height:36px;border-radius:8px;border:0;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;" +
-                (mobileTab === "map"
-                  ? "background:var(--surface-card);color:var(--text-heading);box-shadow:0 2px 6px rgba(0,0,0,.08)"
-                  : "background:transparent;color:var(--text-muted)"),
-            )}
-          >
-            <Icon name="map" size={15} />
-            {lang === "tr" ? "İnteraktif Harita" : "Interactive Map"}
-          </button>
-          <button
-            type="button"
-            onClick={() => setMobileTab("list")}
-            style={sx(
-              "height:36px;border-radius:8px;border:0;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;" +
-                (mobileTab === "list"
-                  ? "background:var(--surface-card);color:var(--text-heading);box-shadow:0 2px 6px rgba(0,0,0,.08)"
-                  : "background:transparent;color:var(--text-muted)"),
-            )}
-          >
-            <Icon name="building" size={15} />
-            {lang === "tr" ? `Han & Çarşı Listesi (${rows.length})` : `Places (${rows.length})`}
-          </button>
-        </div>
-      )}
+      {isPhone ? (
+        /* Phone Layout: Full-bleed Map3D + 3-Snap Collapsible Bottom Sheet */
+        <div style={sx("margin-top:12px;display:flex;flex-direction:column;gap:0;border-radius:18px;overflow:hidden;border:1px solid var(--border-strong);background:var(--surface-muted)")}>
+          <div style={sx("position:relative;flex:1;min-height:280px")}>
+            <Map3D
+              places={SC.PLACES}
+              pois={map3DPois}
+              focusPlaceId={focus}
+              focusPoi={focusedMap3DPoi}
+              lang={lang}
+              height={sheetSnap === "peek" ? "calc(100dvh - 310px)" : sheetSnap === "full" ? "160px" : "calc(100dvh - 480px)"}
+              fallbackIframeSrc={mapSrc}
+              onSelectPlace={(placeId) => {
+                setFocus(placeId);
+                setSheetSnap("half");
+              }}
+              onFrameRef={(el) => {
+                frame.current = el;
+              }}
+            />
+          </div>
 
-      <div style={sx("display:grid;grid-template-columns:" + (state.vw >= 1100 ? "minmax(0,1fr) 340px" : "minmax(0,1fr)") + ";gap:16px;margin-top:14px;align-items:start")}>
-        {(!isPhone || mobileTab === "map") && (
+          <MapBottomSheet
+            title={focusInfo ? focusInfo.name : pk({ tr: "Han & Çarşı Dizini", en: "Han & Bazaar Directory" }, lang)}
+            subtitle={focusInfo ? focusInfo.meta : pk({ tr: "Yukarı kaydırın veya dokunun", en: "Swipe or tap to expand" }, lang)}
+            badge={`${rows.length} ${pk({ tr: "yer", en: "places" }, lang)}`}
+            snap={sheetSnap}
+            onSnapChange={setSheetSnap}
+            headerActions={
+              focusInfo && (focusInfo.kind === "place" || focusInfo.kind === "han") ? (
+                <Button variant="solid" color="accent" size="sm" onClick={() => router.push(href.place(focusInfo.id))}>
+                  {pk({ tr: "Katlara İn →", en: "Floors →" }, lang)}
+                </Button>
+              ) : undefined
+            }
+          >
+            <div style={sx("display:grid;gap:10px")}>
+              {focusInfo && (
+                <div style={sx("padding:12px 14px;border-radius:14px;border:1.5px solid var(--color-accent);background:var(--color-accent-soft)")}>
+                  <div style={sx("display:flex;align-items:center;justify-content:space-between;gap:8px")}>
+                    <div style={sx("font-size:15px;font-weight:800;color:var(--text-heading)")}>{focusInfo.name}</div>
+                    <button
+                      type="button"
+                      onClick={() => setFocus(null)}
+                      style={sx("border:none;background:transparent;color:var(--text-muted);font-size:16px;font-weight:800;cursor:pointer")}
+                    >
+                      ×
+                    </button>
+                  </div>
+                  <div style={sx("font-size:12.5px;color:var(--text-body);margin-top:2px")}>{focusInfo.meta}</div>
+                  <div style={sx("display:flex;gap:8px;flex-wrap:wrap;margin-top:10px")}>
+                    {(focusInfo.kind === "place" || focusInfo.kind === "han") && (
+                      <Button variant="solid" color="accent" size="sm" iconStart="floor-layer" onClick={() => router.push(href.place(focusInfo.id))}>
+                        {pk({ tr: "Kat Planı", en: "Floor Plan" }, lang)}
+                      </Button>
+                    )}
+                    {focusInfo.semt && (
+                      <Button variant="outline" color="primary" size="sm" onClick={() => router.push("/ara?semt=" + encodeURIComponent(focusInfo.semt!))}>
+                        {pk({ tr: "Burada Ara", en: "Search Here" }, lang)}
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              <div style={sx("display:grid;gap:6px")}>
+                {rows.map((r, idx) => (
+                  <button
+                    key={r.id}
+                    type="button"
+                    onClick={() => {
+                      setFocus(r.id);
+                      router.push(href.place(r.id));
+                    }}
+                    style={sx(
+                      "display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:12px;border:1px solid " +
+                        (focus === r.id ? "var(--color-accent)" : "var(--border-default)") +
+                        ";background:" +
+                        (focus === r.id ? "var(--color-accent-soft)" : "var(--surface-muted)") +
+                        ";font-family:inherit;text-align:start;cursor:pointer",
+                    )}
+                  >
+                    <span style={sx("min-width:0;flex:1")}>
+                      <span style={sx("display:block;font-size:14px;font-weight:800;color:var(--text-heading);white-space:nowrap;overflow:hidden;text-overflow:ellipsis")}>
+                        {(idx === 0 && r.id === "santral" ? "★ " : "") + r.name}
+                      </span>
+                      <span style={sx("display:block;font-size:12px;color:var(--text-muted)")}>
+                        {tx(SC.SEMTLER.find((s) => s.id === r.semt), lang)}
+                      </span>
+                    </span>
+                    <span style={sx("font-size:13px;font-weight:800;color:var(--color-primary)")}>{r.n}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </MapBottomSheet>
+        </div>
+      ) : (
+        <div style={sx("display:grid;grid-template-columns:" + (state.vw >= 1100 ? "minmax(0,1fr) 340px" : "minmax(0,1fr)") + ";gap:16px;margin-top:14px;align-items:start")}>
           <Map3D
             places={SC.PLACES}
             pois={map3DPois}
             focusPlaceId={focus}
             focusPoi={focusedMap3DPoi}
             lang={lang}
-            height={state.vw >= 1100 ? "620px" : isPhone ? "calc(100dvh - 250px)" : "460px"}
+            height={state.vw >= 1100 ? "620px" : "460px"}
             fallbackIframeSrc={mapSrc}
             onSelectPlace={(placeId) => setFocus(placeId)}
             onFrameRef={(el) => {
               frame.current = el;
             }}
           />
-        )}
 
-        {(!isPhone || mobileTab === "list" || !!focusInfo) && (
           <aside style={sx("display:flex;flex-direction:column;gap:14px" + (state.vw >= 1100 ? ";position:sticky;top:84px" : ""))}>
             {focusInfo && (
               <section style={sx(CARD + ";border-color:var(--color-accent)")}>
@@ -649,64 +714,62 @@ function MapScreen() {
               </section>
             )}
 
-            {(!isPhone || mobileTab === "list") && (
-              <section style={sx(CARD)}>
-                <div style={sx("display:flex;align-items:baseline;justify-content:space-between;gap:10px")}>
-                  <div style={sx(KICKER)}>
-                    {box
-                      ? pk({ tr: "Bu alandaki yerler", en: "Places in this area", ru: "Места в этой области", ar: "أماكن هذه المنطقة" }, lang)
-                      : pk({ tr: "En yoğun yerler (Santral Han #1)", en: "Busiest places (Santral Han #1)", ru: "Самые плотные места", ar: "أكثر الأماكن كثافة" }, lang)}
-                  </div>
-                  {box && (
-                    <button
-                      type="button"
-                      onClick={() => setBox(null)}
-                      style={sx("background:none;border:none;padding:0;font-family:inherit;font-size:12px;font-weight:600;color:var(--color-primary);cursor:pointer")}
-                    >
-                      {F(lang, "clear")}
-                    </button>
-                  )}
+            <section style={sx(CARD)}>
+              <div style={sx("display:flex;align-items:baseline;justify-content:space-between;gap:10px")}>
+                <div style={sx(KICKER)}>
+                  {box
+                    ? pk({ tr: "Bu alandaki yerler", en: "Places in this area", ru: "Места в этой области", ar: "أماكن هذه المنطقة" }, lang)
+                    : pk({ tr: "En yoğun yerler (Santral Han #1)", en: "Busiest places (Santral Han #1)", ru: "Самые плотные места", ar: "أكثر الأماكن كثافة" }, lang)}
                 </div>
-
-                {rows.length === 0 ? (
-                  <p style={sx("font-size:13px;color:var(--text-muted);margin-top:10px;text-wrap:pretty")}>
-                    {pk({
-                      tr: "Bu çerçevede kayıtlı yer yok. Haritayı biraz kaydırıp yeniden deneyin.",
-                      en: "No recorded place in this frame. Pan a little and try again.",
-                      ru: "В этой рамке нет мест.",
-                      ar: "لا أماكن في هذا الإطار.",
-                    }, lang)}
-                  </p>
-                ) : (
-                  <div style={sx("display:flex;flex-direction:column;gap:1px;margin-top:10px;background:var(--border-default);border:1px solid var(--border-default);border-radius:10px;overflow:hidden")}>
-                    {rows.map((r, idx) => (
-                      <button
-                        key={r.id}
-                        type="button"
-                        onMouseEnter={() => setFocus(r.id)}
-                        onFocus={() => setFocus(r.id)}
-                        onClick={() => router.push(href.place(r.id))}
-                        style={sx(
-                          "display:flex;align-items:center;gap:10px;background:" +
-                            (focus === r.id ? "var(--color-accent-soft)" : "var(--surface-card)") +
-                            ";border:none;padding:11px 13px;font-family:inherit;text-align:start;cursor:pointer",
-                        )}
-                      >
-                        <span style={sx("flex:1;min-width:0")}>
-                          <span style={sx("display:block;font-size:14px;font-weight:700;color:var(--text-heading);overflow:hidden;text-overflow:ellipsis;white-space:nowrap")}>
-                            {(idx === 0 && r.id === "santral" ? "★ " : "") + r.name}
-                          </span>
-                          <span style={sx("display:block;font-size:12px;color:var(--text-muted);margin-top:2px")}>
-                            {tx(SC.SEMTLER.find((s) => s.id === r.semt), lang)}
-                          </span>
-                        </span>
-                        <span style={sx("flex:none;font-size:13px;font-weight:700;color:var(--color-primary)")}>{r.n}</span>
-                      </button>
-                    ))}
-                  </div>
+                {box && (
+                  <button
+                    type="button"
+                    onClick={() => setBox(null)}
+                    style={sx("background:none;border:none;padding:0;font-family:inherit;font-size:12px;font-weight:600;color:var(--color-primary);cursor:pointer")}
+                  >
+                    {F(lang, "clear")}
+                  </button>
                 )}
-              </section>
-            )}
+              </div>
+
+              {rows.length === 0 ? (
+                <p style={sx("font-size:13px;color:var(--text-muted);margin-top:10px;text-wrap:pretty")}>
+                  {pk({
+                    tr: "Bu çerçevede kayıtlı yer yok. Haritayı biraz kaydırıp yeniden deneyin.",
+                    en: "No recorded place in this frame. Pan a little and try again.",
+                    ru: "В этой рамке нет мест.",
+                    ar: "لا أماكن في هذا الإطار.",
+                  }, lang)}
+                </p>
+              ) : (
+                <div style={sx("display:flex;flex-direction:column;gap:1px;margin-top:10px;background:var(--border-default);border:1px solid var(--border-default);border-radius:10px;overflow:hidden")}>
+                  {rows.map((r, idx) => (
+                    <button
+                      key={r.id}
+                      type="button"
+                      onMouseEnter={() => setFocus(r.id)}
+                      onFocus={() => setFocus(r.id)}
+                      onClick={() => router.push(href.place(r.id))}
+                      style={sx(
+                        "display:flex;align-items:center;gap:10px;background:" +
+                          (focus === r.id ? "var(--color-accent-soft)" : "var(--surface-card)") +
+                          ";border:none;padding:11px 13px;font-family:inherit;text-align:start;cursor:pointer",
+                      )}
+                    >
+                      <span style={sx("flex:1;min-width:0")}>
+                        <span style={sx("display:block;font-size:14px;font-weight:700;color:var(--text-heading);overflow:hidden;text-overflow:ellipsis;white-space:nowrap")}>
+                          {(idx === 0 && r.id === "santral" ? "★ " : "") + r.name}
+                        </span>
+                        <span style={sx("display:block;font-size:12px;color:var(--text-muted);margin-top:2px")}>
+                          {tx(SC.SEMTLER.find((s) => s.id === r.semt), lang)}
+                        </span>
+                      </span>
+                      <span style={sx("flex:none;font-size:13px;font-weight:700;color:var(--color-primary)")}>{r.n}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </section>
 
             {layer === "route" && !routePoints && (
               <section style={sx(CARD)}>
@@ -779,8 +842,8 @@ function MapScreen() {
               </section>
             )}
           </aside>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

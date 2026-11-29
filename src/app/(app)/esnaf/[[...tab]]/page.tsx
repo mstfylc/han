@@ -28,6 +28,7 @@ import * as SC from "@/data/han-scale";
 import * as SE from "@/data/han-search";
 import type { BuyRequest, Lang, ShopRecord } from "@/data/types";
 import { Button, Icon, Input, Select, Textarea } from "@/ds";
+import { MerchantEcosystemPanel } from "@/components/esnaf/MerchantEcosystemPanel";
 import { F } from "@/lib/copy";
 import { money, tonePair, upper } from "@/lib/i18n";
 import { CARD_BOX, STICKY_TOP, areaOn, breaks, searchGrid } from "@/lib/layout";
@@ -1331,6 +1332,8 @@ function TraderScreen() {
                     )}
                   </div>
                 </div>
+
+                <MerchantEcosystemPanel record={mRec} lang={lang} onToast={toast} />
 
                 {/* QR Kapı Kartviziti & B2C/B2B Hibrit Müşteri Bağlılık Kartı */}
                 <div style={sx("margin-top:16px;" + CARD)}>

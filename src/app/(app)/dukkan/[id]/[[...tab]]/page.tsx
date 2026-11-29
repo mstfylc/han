@@ -23,6 +23,7 @@ import type { Lang } from "@/data/types";
 import { Alert, Badge, Button, EmptyState, Icon, Textarea } from "@/ds";
 import { ImageSlot } from "@/components/ImageSlot";
 import SantralFloorMap from "@/components/SantralFloorMap";
+import { ShopShowcaseSection } from "@/components/shop/ShopShowcaseSection";
 import { F, W } from "@/lib/copy";
 import { convert, localeOf, money, num, tonePair, tx } from "@/lib/i18n";
 import { pagePad } from "@/lib/layout";
@@ -468,7 +469,21 @@ export default function ShopPage() {
       </nav>
 
       <div style={sx("margin-top:20px")}>
-        {tab === "urun" && <ProductsTab view={view} lang={lang} mode={mode} cv={cv} />}
+        {tab === "urun" && (
+          <>
+            <ProductsTab view={view} lang={lang} mode={mode} cv={cv} />
+            <ShopShowcaseSection
+              storeId={view.id}
+              storeName={view.name}
+              where={view.where}
+              mainPhoto={view.photos[0] || "/assets/editorial-han.jpg"}
+              groups={view.groups.map((g) => g.name)}
+              verified={view.status === "onayli" || Boolean(view.store?.verified)}
+              lang={lang}
+              mode={mode}
+            />
+          </>
+        )}
         {tab === "guven" && <TrustTab view={view} lang={lang} />}
         {tab === "konum" && <LocationTab view={view} lang={lang} onReport={() => router.push("/arac/sorun?kayit=" + encodeURIComponent(view.rec.id))} />}
         {tab === "reviews" && (

@@ -25,6 +25,8 @@ export interface ImageSlotProps {
   style?: CSSProperties;
   /** Decorative only: the surrounding card already names the thing. */
   decorative?: boolean;
+  /** Optional class for smooth hover zoom (.han-media-zoom). */
+  imgClassName?: string;
 }
 
 export function ImageSlot({
@@ -34,6 +36,7 @@ export function ImageSlot({
   radius,
   style,
   decorative = false,
+  imgClassName,
 }: ImageSlotProps) {
   const [failed, setFailed] = useState(false);
 
@@ -77,6 +80,7 @@ export function ImageSlot({
       <img
         src={src}
         alt={decorative ? "" : placeholder}
+        className={imgClassName}
         onError={() => setFailed(true)}
         style={sx("display:block;width:100%;height:100%;object-fit:cover")}
       />

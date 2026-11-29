@@ -15,6 +15,8 @@ import * as D from "@/data/han-data";
 import * as SC from "@/data/han-scale";
 import type { Lang } from "@/data/types";
 import SantralFloorMap from "@/components/SantralFloorMap";
+import { CustomRouteBuilder } from "@/components/plan/CustomRouteBuilder";
+import { DayBuilderWizard } from "@/components/plan/DayBuilderWizard";
 import { Alert, Badge, Button, EmptyState, Icon, Input } from "@/ds";
 import { F, W } from "@/lib/copy";
 import { convert, money, tonePair, tx } from "@/lib/i18n";
@@ -542,6 +544,10 @@ export default function PlanPage() {
 
       <div className="han-plan-grid" style={sx(planGrid(state.vw))}>
         <main style={sx(isStacked && mobilePlanTab === "list" ? "display:none" : "min-width:0;max-width:100%")}>
+          <div style={sx("margin-bottom:16px")}>
+            <DayBuilderWizard variant="embedded" />
+          </div>
+
           {/* ── ✨ Tek Cümleyle / Sesle Gününü Planla (AI -> Deterministik Rota) ── */}
           <section
             data-ai-planner="1"
@@ -1645,6 +1651,16 @@ export default function PlanPage() {
                 })}
               </div>
             </div>
+
+            <CustomRouteBuilder
+              lang={lang}
+              onAddStop={(label, dwellMinutes) => {
+                const item = { id: `cr_${Date.now()}`, name: label, qty: "1", target: "" };
+                patchTrip({ items: (trip.items || []).concat([item]), phase: "rota" });
+                save({ buyList: (state.buyList || []).concat([item]) });
+                toast(pk({ tr: `${label} (${dwellMinutes} dk) rotaya eklendi`, en: `${label} (${dwellMinutes} min) added` }, lang));
+              }}
+            />
 
             {total > 0 && (
               <div style={sx("display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border-default)")}>

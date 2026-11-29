@@ -24,6 +24,8 @@ export interface HanModerationQueueProps {
   expandedIds: Record<string, boolean>;
   onToggleGroup: (placeId: string) => void;
   onSelectRecord: (recordId: string) => void;
+  readOnly?: boolean;
+  onQuickApprove?: (recordId: string) => void;
 }
 
 export function HanModerationQueue({
@@ -31,6 +33,8 @@ export function HanModerationQueue({
   expandedIds,
   onToggleGroup,
   onSelectRecord,
+  readOnly = false,
+  onQuickApprove,
 }: HanModerationQueueProps) {
   return (
     <div style={sx("margin-top:14px;display:flex;flex-direction:column;gap:12px")}>
@@ -116,6 +120,28 @@ export function HanModerationQueue({
                       >
                         {STATUS_LABEL[r.status] || r.status}
                       </span>
+                      {!readOnly && onQuickApprove && r.status === "beyan" && (
+                        <span
+                          role="button"
+                          tabIndex={0}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onQuickApprove(r.id);
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              onQuickApprove(r.id);
+                            }
+                          }}
+                          style={sx(
+                            "flex:none;padding:4px 9px;border-radius:8px;background:var(--color-primary);color:#fff;font-size:11.5px;font-weight:800;cursor:pointer",
+                          )}
+                        >
+                          ✓ Hızlı Onayla
+                        </span>
+                      )}
                     </button>
                   );
                 })}

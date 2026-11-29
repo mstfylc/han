@@ -1,200 +1,198 @@
 /* ============================================================
-   METRONIC — COLOR TOKENS
-   Base palette sourced 1:1 from the Figma Variable set
-   (modes: Light default + Dark). Semantic aliases below map
-   the palette to real component usage seen across the file.
+   HAN — COLOR TOKENS (Saf Beyaz · İznik & Lal + 4 Marka Teması × Light/Dark)
+   Light varsayılanı Saf Beyaz (#ffffff) + İznik Kobalt (#1b4d7a) +
+   Kapalıçarşı Lal (#b8293d). Dark modu Obsidian Arduvaz (#0c0d10).
+   Named brand themes in themes.css can override primary/accent cleanly.
    ============================================================ */
 
 :root {
   color-scheme: light;
-  /* ---- Brand / Primary (Uyanık navy) ---- */
-  --color-primary:             #1f3864;
-  --color-primary-active:      #162a4c;
-  --color-primary-soft:        #eaeef4;
-  --color-primary-accent:      #14233f;
-  --surface-brand:             #14233f;
-  --color-primary-transparent: rgba(31,56,100,0.20);
+  /* ---- Brand / Primary (İznik Kobalt) ---- */
+  --color-primary:             #1b4d7a;
+  --color-primary-active:      #13395c;
+  --color-primary-soft:        #eef4fa;
+  --color-primary-accent:      #102030;
+  --surface-brand:             #102030;
+  --color-primary-transparent: rgba(27,77,122,0.18);
 
   /* ---- Success (green) ---- */
-  --color-success:             #0bc33f;
-  --color-success-active:      #06b838;
-  --color-success-soft:        #e1fce9;
-  --color-success-accent:      #0b5c22;
-  --color-success-transparent: rgba(11,195,63,0.20);
+  --color-success:             #15803d;
+  --color-success-active:      #116631;
+  --color-success-soft:        #eaf7ef;
+  --color-success-accent:      #0d5227;
+  --color-success-transparent: rgba(21,128,61,0.18);
 
-  /* ---- Danger (red) ---- */
-  --color-danger:              #ed143b;
-  --color-danger-active:       #d80d31;
-  --color-danger-soft:         #ffeaee;
-  --color-danger-accent:       #991930;
-  --color-danger-transparent:  rgba(237,20,59,0.20);
+  /* ---- Danger (crimson) ---- */
+  --color-danger:              #c81e3a;
+  --color-danger-active:       #a3162e;
+  --color-danger-soft:         #fdf0f2;
+  --color-danger-accent:       #821325;
+  --color-danger-transparent:  rgba(200,30,58,0.18);
 
   /* ---- Warning (amber) ---- */
-  --color-warning:             #fec524;
-  --color-warning-active:      #f3b70f;
-  --color-warning-soft:        #fffae9;
-  --color-warning-accent:      #b88800;
-  --color-warning-transparent: rgba(254,197,36,0.20);
+  --color-warning:             #d98218;
+  --color-warning-active:      #b66b10;
+  --color-warning-soft:        #fef6e7;
+  --color-warning-accent:      #8f530a;
+  --color-warning-transparent: rgba(217,130,24,0.18);
 
-  /* ---- Info (violet) ---- */
-  --color-info:                #4921ea;
-  --color-info-active:         #3d17d4;
-  --color-info-soft:           #f0ecff;
-  --color-info-accent:         #271086;
-  --color-info-transparent:    rgba(73,33,234,0.20);
+  /* ---- Info (blue) ---- */
+  --color-info:                #2563eb;
+  --color-info-active:         #1d4ed8;
+  --color-info-soft:           #eef4ff;
+  --color-info-accent:         #1e40af;
+  --color-info-transparent:    rgba(37,99,235,0.18);
 
   /* ---- Dark / Light constants ---- */
-  --color-dark:                #000000;
-  --color-dark-active:         #262626;
-  --color-dark-soft:           #f6f6f6;
+  --color-dark:                #111315;
+  --color-dark-active:         #262930;
+  --color-dark-soft:           #f7f8fa;
   --color-white:               #ffffff;
   --color-light:               #ffffff;
-  --color-light-active:        #fafafa;
+  --color-light-active:        #f7f8fa;
 
-  /* ---- Accent gradient orange (Uyanık orange) ---- */
-  --color-orange:              #e08a2b;
-  --color-orange-active:       #c6751c;
-  --color-orange-soft:         #fbf1e4;
-  --color-orange-light:        #fbf1e4;
-  --color-orange-transparent:  rgba(224,138,43,0.20);
+  /* ---- Warm Orange (kept for uyanik compatibility) ---- */
+  --color-orange:              #b8293d;
+  --color-orange-active:       #961f30;
+  --color-orange-soft:         #fdf0f2;
+  --color-orange-light:        #fdf0f2;
+  --color-orange-transparent:  rgba(184,41,61,0.18);
 
-  /* ---- Brand accent / CTA (semantic alias of orange) ---- */
-  --color-accent:              var(--color-orange);
-  --color-accent-active:       var(--color-orange-active);
-  --color-accent-soft:         var(--color-orange-soft);
-  --color-accent-accent:       #8a5212;
-  --color-accent-transparent:  var(--color-orange-transparent);
+  /* ---- Brand accent / CTA (Kapalıçarşı Lal / Garnet Crimson) ---- */
+  --color-accent:              #b8293d;
+  --color-accent-active:       #961f30;
+  --color-accent-soft:         #fdf0f2;
+  --color-accent-accent:       #7a1826;
+  --color-accent-transparent:  rgba(184,41,61,0.18);
 
-  /* ---- Neutral grey ramp (Figma variables) ---- */
-  --color-grey-50:  #f9f9f9;
-  --color-grey-100: #f4f4f4;
-  --color-grey-200: #eeeeee;
-  --color-grey-300: #dcddde;
-  --color-grey-400: #cbced3;
-  --color-grey-500: #bcbfc5;
-  --color-grey-600: #8e9198;
-  --color-grey-700: #676a72;
-  --color-grey-800: #393b40;
-  --color-grey-900: #2c2d30;
-  --color-grey-950: #151516;
+  /* ---- Cool Slate Neutral Grey Ramp ---- */
+  --color-grey-50:  #f7f8fa;
+  --color-grey-100: #f2f4f7;
+  --color-grey-200: #e6e9ef;
+  --color-grey-300: #d5d9e2;
+  --color-grey-400: #b8bfcc;
+  --color-grey-500: #8f98a8;
+  --color-grey-600: #667085;
+  --color-grey-700: #475467;
+  --color-grey-800: #3d4451;
+  --color-grey-900: #1e2229;
+  --color-grey-950: #111315;
 
-  /* ---- "Coal" text neutrals (actual rendered component text) ---- */
-  --color-coal-900: #1b1c22;   /* near-black headings */
-  --color-coal-700: #252f4a;   /* navy heading variant */
-  --color-coal-600: #4b5675;   /* body / secondary text */
-  --color-coal-500: #78829d;   /* muted */
-  --color-coal-400: #99a1b7;   /* placeholder / disabled */
+  /* ---- Ink / Charcoal Text Neutrals ---- */
+  --color-coal-900: #111315;
+  --color-coal-700: #1b2430;
+  --color-coal-600: #3d4451;
+  --color-coal-500: #667085;
+  --color-coal-400: #8f98a8;
 
   /* ============================================================
      SEMANTIC ALIASES — use these in components
      ============================================================ */
 
   /* Text */
-  --text-heading:    var(--color-coal-900);
-  --text-primary:    var(--color-coal-900);
-  --text-body:       var(--color-coal-600);
-  --text-muted:      var(--color-coal-500);
-  --text-placeholder:var(--color-coal-400);
-  --text-disabled:   var(--color-grey-500);
-  --text-inverse:    #ffffff;
+  --text-heading:          var(--color-coal-900);
+  --text-primary:          var(--color-coal-900);
+  --text-body:             var(--color-coal-600);
+  --text-muted:            var(--color-coal-500);
+  --text-placeholder:      var(--color-coal-400);
+  --text-disabled:         var(--color-grey-500);
+  --text-inverse:          #ffffff;
   --color-primary-inverse: #ffffff;
   --color-accent-inverse:  #ffffff;
-  --text-link:       var(--color-primary);
+  --text-link:             var(--color-primary);
 
-  /* Surfaces */
-  --surface-page:    #fcfcfc;
-  --surface-muted:   var(--color-grey-50);
-  --surface-subtle:  var(--color-grey-50);
-  --surface-elevated:var(--color-grey-100);
-  --surface-card:    #ffffff;
-  --surface-hover:   var(--color-grey-100);
-  --surface-active:  var(--color-grey-200);
-  --surface-inverse: var(--color-coal-900);
+  /* Surfaces (Pure gallery white) */
+  --surface-page:     #ffffff;
+  --surface-muted:    #f7f8fa;
+  --surface-subtle:   #f7f8fa;
+  --surface-elevated: #f2f4f7;
+  --surface-card:     #ffffff;
+  --surface-hover:    #f2f4f7;
+  --surface-active:   #e6e9ef;
+  --surface-inverse:  #111315;
 
-  /* Borders (Metronic bluish-grey lines) */
-  --border-subtle:   #f1f1f4;
-  --border-default:  #f1f1f4;
-  --border-strong:   #dbdfe9;
-  --border-input:    #dbdfe9;
+  /* Hairline Borders */
+  --border-subtle:   rgba(17,19,21,0.07);
+  --border-default:  rgba(17,19,21,0.11);
+  --border-strong:   rgba(17,19,21,0.16);
+  --border-input:    rgba(17,19,21,0.18);
 
   /* Focus ring */
-  --ring-primary:    rgba(31,56,100,0.20);
+  --ring-primary:    rgba(27,77,122,0.20);
 }
 
-/* ---- Dark theme (opt-in via [data-theme="dark"] or .dark) ---- */
+/* ---- Dark theme (Obsidian slate, opt-in via [data-theme="dark"] or .dark) ---- */
 :root[data-theme="dark"], .dark {
   color-scheme: dark;
-  --color-primary:             #4b79b6;
-  --color-primary-active:      #628ec9;
-  --color-primary-soft:        #18233a;
-  --color-primary-accent:      #b6c4dc;
-  --surface-brand:             #0f1d35;
-  --color-primary-transparent: rgba(75,121,182,0.24);
-  --color-orange:              #eb9c45;
-  --color-orange-active:       #e08a2b;
-  --color-orange-soft:         #2a2113;
-  --color-orange-light:        #2a2113;
-  --color-accent:              #eb9c45;
-  --color-accent-active:       #e08a2b;
-  --color-accent-soft:         #2a2113;
-  --color-accent-transparent:  rgba(235,156,69,0.24);
-  --color-success-soft:        #0a2412;
-  --color-danger-soft:         #2b0d13;
-  --color-warning-soft:        #282004;
-  --color-info-soft:           #1a0e3d;
+  --color-primary:             #6ba3d6;
+  --color-primary-active:      #84b4e0;
+  --color-primary-soft:        #152538;
+  --color-primary-accent:      #c6dff5;
+  --surface-brand:             #0c1829;
+  --color-primary-transparent: rgba(107,163,214,0.24);
 
-  --color-grey-50:  #141419;
-  --color-grey-100: #141419;
-  --color-grey-200: #26272f;
-  --color-grey-300: #363843;
-  --color-grey-400: #464852;
-  --color-grey-500: #636674;
-  --color-grey-600: #808290;
-  --color-grey-700: #808290;
-  --color-grey-800: #b5b7c8;
-  --color-grey-900: #dbdce4;
-  --color-grey-950: #f5f5f5;
+  --color-orange:              #e04f64;
+  --color-orange-active:       #eb6b7d;
+  --color-orange-soft:         #2e151a;
+  --color-orange-light:        #2e151a;
+  --color-orange-transparent:  rgba(224,79,100,0.24);
+
+  --color-accent:              #e04f64;
+  --color-accent-active:       #eb6b7d;
+  --color-accent-soft:         #2e151a;
+  --color-accent-transparent:  rgba(224,79,100,0.24);
+
+  --color-success-soft:        #0c2817;
+  --color-danger-soft:         #2e141a;
+  --color-warning-soft:        #2b1e07;
+  --color-info-soft:           #12203f;
+
+  --color-grey-50:  #14161c;
+  --color-grey-100: #1b1e26;
+  --color-grey-200: #232733;
+  --color-grey-300: #323746;
+  --color-grey-400: #484f63;
+  --color-grey-500: #666e85;
+  --color-grey-600: #868d9e;
+  --color-grey-700: #9da4b5;
+  --color-grey-800: #b4b9c7;
+  --color-grey-900: #d9dce4;
+  --color-grey-950: #f4f5f7;
 
   --color-dark:        #ffffff;
-  --color-dark-active: #dfdfdf;
-  --color-light:       #0a0a0d;
-  --color-light-active:#0e0e10;
+  --color-dark-active: #e2e4e9;
+  --color-light:       #0c0d10;
+  --color-light-active:#14161c;
   --color-white:       #ffffff;
 
-  --text-heading:     #f5f5f5;
-  --text-primary:     #f5f5f5;
-  --text-body:        #b5b7c8;
-  --text-muted:       #808290;
-  --text-placeholder: #636674;
-  --text-inverse:     #ffffff;
+  --text-heading:          #f4f5f7;
+  --text-primary:          #f4f5f7;
+  --text-body:             #b4b9c7;
+  --text-muted:            #868d9e;
+  --text-placeholder:      #666e85;
+  --text-inverse:          #ffffff;
   --color-primary-inverse: #ffffff;
   --color-accent-inverse:  #ffffff;
+  --text-link:             #6ba3d6;
 
-  --surface-page:    #07080a;
-  --surface-muted:   #141419;
-  --surface-subtle:  #141419;
-  --surface-elevated:#1c1d24;
-  --surface-card:    #141419;
-  --surface-hover:   #1c1d24;
-  --surface-active:  #26272f;
-  --surface-inverse: #f5f5f5;
+  --surface-page:     #0c0d10;
+  --surface-muted:    #14161c;
+  --surface-subtle:   #14161c;
+  --surface-elevated: #1b1e26;
+  --surface-card:     #14161c;
+  --surface-hover:    #1b1e26;
+  --surface-active:   #232733;
+  --surface-inverse:  #f4f5f7;
 
-  --border-subtle:   #26272f;
-  --border-default:  #26272f;
-  --border-strong:   #363843;
-  --border-input:    #363843;
+  --border-subtle:   rgba(255,255,255,0.07);
+  --border-default:  rgba(255,255,255,0.11);
+  --border-strong:   rgba(255,255,255,0.16);
+  --border-input:    rgba(255,255,255,0.20);
 
-  /* ---- Dark kontrast düzeltmesi (DS) ----
-     "light/soft" varyantlar (Badge/Button/Alert/Toast/Modal/StatusBadge) soft
-     arka plan + koyu "*-accent" metin kullanır. Dark'ta soft arka plan
-     koyulaştığı için bu metin token'ları AYDINLATILIR; yoksa metin görünmez olur.
-     (DS colors.css güncellendi → CHANGELOG §12.5 Light+Dark teyidi.)
-     NOT: base --color-info/--color-danger DEĞİŞTİRİLMEZ — onlar solid arka plan
-     olarak da kullanılır (beyaz metin kontrastı korunur); soft metin için
-     ilgili bileşenler artık *-accent token'ını okur. */
+  /* Dark soft-variant accent text contrast guarantees */
   --color-success-accent: #45d97e;
   --color-warning-accent: #ffd35c;
   --color-danger-accent:  #ff7a90;
-  --color-info-accent:    #9d8bff;
-  --color-accent-accent:  #f0a85f;
+  --color-info-accent:    #82b1ff;
+  --color-accent-accent:  #ff8fa0;
 }

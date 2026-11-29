@@ -5,12 +5,12 @@
    ============================================================ */
 
 :root {
-  /* ---- Families ---- */
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  /* ---- Families (AI Studio Saf Beyaz · İznik & Lal) ---- */
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  /* Brand wordmark — Museo Sans in source, substituted here */
-  --font-wordmark: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Brand wordmark */
+  --font-wordmark: "Fraunces", Georgia, "Times New Roman", serif;
 
   /* ---- Weights ---- */
   --fw-regular:  400;        /* @kind font */
