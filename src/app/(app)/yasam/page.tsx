@@ -83,39 +83,35 @@ export default function BazaarLifePage() {
 
   return (
     <div style={sx("max-width:1480px;margin:0 auto;" + pagePad(state.vw))}>
-      {/* Editorial Hero */}
-      <section
+      {/* Saf Beyaz Editoryal Başlık */}
+      <header
         style={sx(
-          "position:relative;overflow:hidden;border-radius:var(--radius-card, 18px);padding:28px 30px;background:var(--surface-brand, #102030);background-image:linear-gradient(125deg, rgba(16,32,48,.90) 0%, rgba(16,32,48,.76) 58%, rgba(16,32,48,.58) 100%), url('/assets/editorial-avlu.jpg');background-size:cover;background-position:center;box-shadow:var(--shadow-float)",
+          "display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--border-default)",
         )}
       >
-        <div style={sx("font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--color-accent)")}>
-          {pk({ tr: "ÇARŞI YAŞAM, KONAKLAMA & KARGO REHBERİ", en: "BAZAAR LIFE, HOSPITALITY & CARGO GUIDE" }, lang)}
+        <div>
+          <div style={sx("font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--color-primary)")}>
+            {pk({ tr: "ÇARŞI YAŞAM, KONAKLAMA & KARGO REHBERİ", en: "BAZAAR LIFE, HOSPITALITY & CARGO GUIDE" }, lang)}
+          </div>
+          <h1 className="han-display" style={sx("font-size:clamp(26px, 3.2vw, 38px);font-weight:700;color:var(--text-heading);margin:6px 0 0;letter-spacing:-.025em")}>
+            {pk({ tr: "Tarihi Avlular, Oteller, Esnaf Lokantaları & Kargo", en: "Historic Courtyards, Hotels, Diners & Cargo" }, lang)}
+          </h1>
+          <p style={sx("font-size:14.5px;color:var(--text-body);margin:8px 0 0;max-width:62ch;line-height:1.5")}>
+            {pk({
+              tr: "Koli emaneti, hızlı öğle molası, tarihi avlu kahvesi ve son kargo kabul saatleri — Santral Han yürüme süresiyle tek yerde.",
+              en: "Parcel hold, quick merchant lunch, historic courtyard coffee, and live cargo cutoffs — measured from Santral Han.",
+            }, lang)}
+          </p>
         </div>
-        <h1 className="han-display" style={sx("font-size:clamp(24px, 3vw, 36px);font-weight:700;color:#fff;margin:8px 0 0")}>
-          {pk({ tr: "Tarihi Avlular, Oteller, Esnaf Lokantaları & Kargo", en: "Historic Courtyards, Hotels, Diners & Cargo" }, lang)}
-        </h1>
-        <p style={sx("font-size:14.5px;color:rgba(255,255,255,.84);margin:8px 0 0;max-width:62ch;line-height:1.5")}>
-          {pk({
-            tr: "Koli emaneti, hızlı öğle molası, tarihi avlu kahvesi ve son kargo kabul saatleri — Santral Han yürüme süresiyle tek yerde.",
-            en: "Parcel hold, quick merchant lunch, historic courtyard coffee, and live cargo cutoffs — measured from Santral Han.",
-          }, lang)}
-        </p>
-        <div style={sx("display:flex;gap:8px;flex-wrap:wrap;margin-top:16px")}>
+        <div style={sx("display:flex;gap:8px;flex-wrap:wrap")}>
           <Button color="accent" size="md" onClick={() => router.push("/harita?poi=mola")}>
-            {pk({ tr: "☕ Kahve & Mola Noktalarını Haritada Gör", en: "☕ Open Coffee Breaks on Map" }, lang)}
+            {pk({ tr: "☕ Kahve & Mola Noktaları", en: "☕ Open Coffee Breaks on Map" }, lang)}
           </Button>
-          <Button
-            variant="outline"
-            color="secondary"
-            size="md"
-            style={{ color: "#fff", borderColor: "rgba(255,255,255,0.42)", background: "rgba(255,255,255,0.10)" }}
-            onClick={() => router.push("/etkinlik")}
-          >
+          <Button variant="outline" color="primary" size="md" onClick={() => router.push("/etkinlik")}>
             {pk({ tr: "📅 Bu Haftaki Etkinlikler", en: "📅 Events This Week" }, lang)}
           </Button>
         </div>
-      </section>
+      </header>
 
       {/* 7 Kind Tabs + 5 Amenity Filters */}
       <section style={sx("margin-top:22px;display:grid;gap:12px")}>

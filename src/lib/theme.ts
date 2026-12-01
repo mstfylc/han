@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { readKey, writeKey } from "@/services/storage";
 
-export const THEME_KEY = "han-panel-theme";
+export const THEME_KEY = "han-theme-v2";
 
 export type BrandThemeId = "uyanik" | "han" | "mansis" | "okyanus";
 

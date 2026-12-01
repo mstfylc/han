@@ -76,45 +76,37 @@ export default function CampaignsPage() {
 
   return (
     <div style={sx("max-width:1480px;margin:0 auto;" + pagePad(state.vw))}>
-      {/* Editorial Hero */}
-      <section
+      {/* Saf Beyaz Editoryal Başlık */}
+      <header
         style={sx(
-          "position:relative;overflow:hidden;border-radius:var(--radius-card, 18px);padding:26px 28px;background:var(--surface-brand, #102030);background-image:linear-gradient(125deg, rgba(16,32,48,.92) 0%, rgba(16,32,48,.78) 60%, rgba(16,32,48,.62) 100%), url('/assets/editorial-bijuteri.jpg');background-size:cover;background-position:center;box-shadow:var(--shadow-float)",
+          "display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--border-default)",
         )}
       >
-        <div style={sx("display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap")}>
-          <div>
-            <div style={sx("font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--color-accent)")}>
-              {mode === "toptan"
-                ? pk({ tr: "TOPTAN ODAKLI · 3 KADEMELİ CANLI KAMPANYALAR", en: "WHOLESALE-SYNCED · 3-TIER CAMPAIGNS" }, lang)
-                : pk({ tr: "TARİHİ YARIMADA · 3 KADEMELİ CANLI FIRSATLAR", en: "HISTORIC PENINSULA · 3-TIER LIVE DEALS" }, lang)}
-            </div>
-            <h1 className="han-display" style={sx("font-size:clamp(24px, 3vw, 36px);font-weight:700;color:#fff;margin:8px 0 0")}>
-              {pk({ tr: "Bu Hafta Çarşıda Kampanyalar", en: "Bazaar Campaigns This Week", ru: "Акции и скидки на базаре", ar: "عروض وحملات السوق هذا الأسبوع" }, lang)}
-            </h1>
-            <p style={sx("font-size:14.5px;color:rgba(255,255,255,.84);margin:8px 0 0;max-width:60ch;line-height:1.5")}>
-              {pk({
-                tr: "Esnafın doğrudan açtığı 30 günlük vitrin fırsatları, han duyuruları ve saha mekânı avantajları.",
-                en: "Direct merchant deals, han office announcements, and field venue perks — synced to your buying mode.",
-              }, lang)}
-            </p>
+        <div>
+          <div style={sx("font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--color-primary)")}>
+            {mode === "toptan"
+              ? pk({ tr: "TOPTAN ODAKLI · 3 KADEMELİ CANLI KAMPANYALAR", en: "WHOLESALE-SYNCED · 3-TIER CAMPAIGNS" }, lang)
+              : pk({ tr: "TARİHİ YARIMADA · 3 KADEMELİ CANLI FIRSATLAR", en: "HISTORIC PENINSULA · 3-TIER LIVE DEALS" }, lang)}
           </div>
-          <div style={sx("display:flex;gap:8px;flex-wrap:wrap")}>
-            <Button color="accent" size="md" onClick={() => router.push("/plan")}>
-              {pk({ tr: "Rotamı Aç", en: "Open My Route" }, lang)}
-            </Button>
-            <Button
-              variant="outline"
-              color="secondary"
-              size="md"
-              style={{ color: "#fff", borderColor: "rgba(255,255,255,0.42)", background: "rgba(255,255,255,0.10)" }}
-              onClick={() => router.push("/esnaf/yonet")}
-            >
-              {pk({ tr: "Esnaf 30 sn Kampanya Aç", en: "Publish 30s Deal" }, lang)}
-            </Button>
-          </div>
+          <h1 className="han-display" style={sx("font-size:clamp(26px, 3.2vw, 38px);font-weight:700;color:var(--text-heading);margin:6px 0 0;letter-spacing:-.025em")}>
+            {pk({ tr: "Bu Hafta Çarşıda Kampanyalar", en: "Bazaar Campaigns This Week", ru: "Акции и скидки на базаре", ar: "عروض وحملات السوق هذا الأسبوع" }, lang)}
+          </h1>
+          <p style={sx("font-size:14.5px;color:var(--text-body);margin:8px 0 0;max-width:60ch;line-height:1.5")}>
+            {pk({
+              tr: "Esnafın doğrudan açtığı 30 günlük vitrin fırsatları, han duyuruları ve saha mekânı avantajları.",
+              en: "Direct merchant deals, han office announcements, and field venue perks — synced to your buying mode.",
+            }, lang)}
+          </p>
         </div>
-      </section>
+        <div style={sx("display:flex;gap:8px;flex-wrap:wrap")}>
+          <Button color="accent" size="md" onClick={() => router.push("/plan")}>
+            {pk({ tr: "Rotamı Aç", en: "Open My Route" }, lang)}
+          </Button>
+          <Button variant="outline" color="primary" size="md" iconStart="shop" onClick={() => router.push("/esnaf/yonet")}>
+            {pk({ tr: "Esnaf 30 sn Kampanya Aç", en: "Publish 30s Deal" }, lang)}
+          </Button>
+        </div>
+      </header>
 
       {/* 3-Tier Filter Tabs */}
       <div style={sx("display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px")}>

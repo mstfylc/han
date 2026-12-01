@@ -401,20 +401,20 @@ export default function DiscoverPage() {
   return (
     <div style={sx("max-width:1480px;margin:0 auto;padding:26px 24px 48px")}>
       <div style={sx("display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:22px;align-items:start")}>
-        {/* ── hero ───────────────────────────────────────────────────────── */}
+        {/* ── hero (Saf Beyaz · İznik & Lal Editoryal Galeri) ─────────────── */}
         <div
           style={sx(
-            "position:relative;overflow:hidden;background:var(--surface-brand, #14233f);background-image:linear-gradient(125deg, rgba(16,28,50,.92) 0%, rgba(16,28,50,.84) 55%, rgba(16,28,50,.68) 100%), url('/assets/editorial-han.jpg');background-size:cover;background-position:center;border-radius:var(--radius-card, 16px);padding:32px 32px 28px;box-shadow:var(--shadow-float, 0 8px 24px rgba(0,0,0,.10))",
+            "position:relative;overflow:hidden;background:var(--surface-card);border:1px solid var(--border-default);border-radius:var(--radius-card, 18px);padding:32px 32px 28px;box-shadow:var(--shadow-card)",
           )}
         >
           <div style={sx("display:flex;align-items:center;gap:9px")}>
             <span style={sx("width:8px;height:8px;border-radius:999px;background:var(--color-accent)")} />
-            <span style={sx("font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.78)")}>
+            <span style={sx("font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--color-primary)")}>
               {pk({ tr: "Tarihi Yarımada · Fatih · 39 Han & Çarşı", en: "Historic Peninsula · Fatih · 39 Hans", ru: "Исторический полуостров · 39 ханов", ar: "شبه الجزيرة التاريخية · ٣٩ خانًا" }, lang)}
             </span>
           </div>
 
-          <h1 className="han-display" style={sx("font-size:clamp(28px, 3.4vw, 42px);font-weight:700;color:#fff;letter-spacing:-.025em;line-height:1.1;margin-top:14px;max-width:20ch;text-wrap:pretty")}>
+          <h1 className="han-display" style={sx("font-size:clamp(28px, 3.4vw, 42px);font-weight:700;color:var(--text-heading);letter-spacing:-.025em;line-height:1.1;margin-top:14px;max-width:20ch;text-wrap:pretty")}>
             {pk({
               tr: "Hangi hana, hangi kata, hangi kapıya gideceğinizi söyleriz",
               en: "We tell you which han, which floor, which door",
@@ -423,7 +423,7 @@ export default function DiscoverPage() {
             }, lang)}
           </h1>
 
-          <p style={sx("font-size:15.5px;color:rgba(255,255,255,.84);margin-top:12px;max-width:56ch;text-wrap:pretty;line-height:1.5")}>
+          <p style={sx("font-size:15.5px;color:var(--text-body);margin-top:12px;max-width:56ch;text-wrap:pretty;line-height:1.5")}>
             {pk({
               tr: "Kapalıçarşı'dan Tahtakale'ye 30 binden fazla dükkânın tek kaydı. Yazın, fotoğraf çekin ya da konuşun — kapı numarasıyla tarif edelim.",
               en: "One registry for 30,000+ shops from Grand Bazaar to Tahtakale. Type, snap a photo, or speak — we guide you to the exact door.",
@@ -434,7 +434,7 @@ export default function DiscoverPage() {
 
           <form
             className="han-floating-bar"
-            style={sx("display:flex;flex-wrap:wrap;gap:9px;margin-top:22px;max-width:740px;min-width:0;width:100%;border-radius:14px")}
+            style={sx("display:flex;flex-wrap:wrap;gap:9px;margin-top:22px;max-width:740px;min-width:0;width:100%;padding:6px;border-radius:16px;border:1px solid var(--border-strong);background:var(--surface-page)")}
             onSubmit={(e) => { e.preventDefault(); goSearch(); }}
           >
             <div style={sx("flex:1 1 220px;min-width:0")}>
@@ -453,14 +453,14 @@ export default function DiscoverPage() {
             <button
               type="button"
               onClick={() => router.push("/ara?visual=1")}
-              style={sx("height:48px;padding:0 14px;border-radius:11px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.14);backdrop-filter:blur(8px);color:#fff;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px")}
+              style={sx("height:48px;padding:0 14px;border-radius:11px;border:1px solid var(--border-strong);background:var(--surface-muted);color:var(--text-heading);font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px")}
             >
               {pk({ tr: "📷 Fotoğraf", en: "📷 Photo", ru: "📷 Фото", ar: "📷 صورة" }, lang)}
             </button>
             <button
               type="button"
               onClick={() => router.push("/ara?voice=1")}
-              style={sx("height:48px;padding:0 14px;border-radius:11px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.14);backdrop-filter:blur(8px);color:#fff;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px")}
+              style={sx("height:48px;padding:0 14px;border-radius:11px;border:1px solid var(--border-strong);background:var(--surface-muted);color:var(--text-heading);font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px")}
             >
               {pk({ tr: "🎤 Sesli Sor", en: "🎤 Voice", ru: "🎤 Голос", ar: "🎤 صوت" }, lang)}
             </button>
@@ -471,7 +471,7 @@ export default function DiscoverPage() {
               <button
                 type="button"
                 onClick={() => router.push(liveIntent.href)}
-                style={sx("display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--color-accent);background:rgba(255,255,255,.14);color:#fff;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer")}
+                style={sx("display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--color-accent);background:var(--color-accent-soft);color:var(--color-accent-accent);font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer")}
               >
                 <Icon name={liveIntent.icon} size={14} />
                 <span>{pickIntentText(liveIntent.badge, lang)}:</span>
@@ -481,7 +481,7 @@ export default function DiscoverPage() {
           )}
 
           <div style={sx("display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px")}>
-            <span style={sx("font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.65)")}>
+            <span style={sx("font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)")}>
               {pk({ tr: "Sık aranan", en: "Popular", ru: "Часто ищут", ar: "الأكثر بحثًا" }, lang)}
             </span>
             {popularQ.map((p) => (
@@ -489,17 +489,17 @@ export default function DiscoverPage() {
                 key={p.label}
                 type="button"
                 onClick={() => goSearch(p.value)}
-                style={sx("height:30px;padding:0 12px;border-radius:var(--radius-pill, 999px);border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.10);color:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer")}
+                style={sx("height:30px;padding:0 12px;border-radius:var(--radius-pill, 999px);border:1px solid var(--border-default);background:var(--surface-muted);color:var(--text-heading);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer")}
               >
                 {p.label}
               </button>
             ))}
           </div>
 
-          <div style={sx("display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18)")}>
+          <div style={sx("display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;padding-top:18px;border-top:1px solid var(--border-default)")}>
             {heroStats.map((s) => (
-              <div key={s.label} style={sx("font-size:14px;color:rgba(255,255,255,.76)")}>
-                <span style={sx("font-weight:700;color:#fff")}>{s.n}</span> {s.label}
+              <div key={s.label} style={sx("font-size:14px;color:var(--text-muted)")}>
+                <span style={sx("font-weight:800;color:var(--color-primary);font-variant-numeric:tabular-nums")}>{s.n}</span> {s.label}
               </div>
             ))}
           </div>
@@ -1067,36 +1067,28 @@ export default function DiscoverPage() {
           </div>
         </section>
 
-        <section style={sx("background:var(--surface-brand, #14233f);border-radius:16px;padding:26px 28px;box-shadow:0 3px 8px rgba(0,0,0,.07)")}>
-          <h2 style={sx("font-size:22px;font-weight:700;color:#fff;letter-spacing:-.015em;line-height:1.2;text-wrap:pretty")}>{td("pitchTitle")}</h2>
-          <p style={sx("font-size:14.5px;color:rgba(255,255,255,.8);margin-top:10px;text-wrap:pretty")}>{td("pitchBody")}</p>
+        <section style={sx("background:var(--color-primary-soft);border:1px solid var(--border-strong);border-radius:var(--radius-card, 18px);padding:26px 28px;box-shadow:var(--shadow-card)")}>
+          <h2 className="han-display" style={sx("font-size:24px;font-weight:700;color:var(--text-heading);letter-spacing:-.015em;line-height:1.2;text-wrap:pretty")}>{td("pitchTitle")}</h2>
+          <p style={sx("font-size:14.5px;color:var(--text-body);margin-top:10px;text-wrap:pretty")}>{td("pitchBody")}</p>
           <div style={sx("display:flex;flex-wrap:wrap;gap:10px;margin-top:20px")}>
-            <button
-              type="button"
-              onClick={() => router.push(href.plan())}
-              style={sx("height:42px;padding:0 18px;border-radius:8px;border:1px solid #fff;background:#fff;color:#0f1d35;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer")}
-            >
+            <Button color="accent" size="md" onClick={() => router.push(href.plan())}>
               {td("pitchList")}
-            </button>
-            <button
-              type="button"
-              onClick={() => router.push(href.work("talep"))}
-              style={sx("height:42px;padding:0 18px;border-radius:8px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer")}
-            >
+            </Button>
+            <Button variant="outline" color="primary" size="md" onClick={() => router.push(href.work("talep"))}>
               {td("pitchReq")}
-            </button>
+            </Button>
           </div>
-          <div style={sx("display:flex;flex-direction:column;gap:1px;margin-top:24px;background:rgba(255,255,255,.16);border-radius:12px;overflow:hidden")}>
+          <div style={sx("display:flex;flex-direction:column;gap:1px;margin-top:24px;background:var(--border-default);border:1px solid var(--border-default);border-radius:12px;overflow:hidden")}>
             {[
               { icon: "rocket", label: pk({ tr: "Tek talep, uygun tüm dükkânlara birlikte gider.", en: "One request goes out to every matching shop at once.", ru: "Одна заявка уходит сразу всем подходящим лавкам.", ar: "طلب واحد يُرسل إلى كل المتاجر المناسبة معًا." }, lang) },
               { icon: "notepad", label: pk({ tr: "Minimum sipariş ve kademeli fiyat yan yana durur.", en: "Minimum order and tier pricing sit side by side.", ru: "Минимальный заказ и цены по градациям рядом.", ar: "الحد الأدنى للطلب والأسعار المتدرجة جنبًا إلى جنب." }, lang) },
               { icon: "verify", label: pk({ tr: "Gelen teklifleri karşılaştırıp doğrudan anlaşırsınız.", en: "Compare the offers that come back and close directly.", ru: "Сравниваете предложения и договариваетесь напрямую.", ar: "قارن العروض الواردة وأتمم الاتفاق مباشرة." }, lang) },
             ].map((p) => (
-              <span key={p.icon} style={sx("display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);padding:12px 14px")}>
-                <span style={sx("flex:none;display:flex;color:#fff;opacity:.85")}>
+              <span key={p.icon} style={sx("display:flex;align-items:center;gap:10px;background:var(--surface-card);padding:12px 14px")}>
+                <span style={sx("flex:none;display:flex;color:var(--color-primary)")}>
                   <Icon name={p.icon} size={17} />
                 </span>
-                <span style={sx("font-size:13.5px;color:rgba(255,255,255,.9);text-wrap:pretty")}>{p.label}</span>
+                <span style={sx("font-size:13.5px;color:var(--text-heading);text-wrap:pretty")}>{p.label}</span>
               </span>
             ))}
           </div>

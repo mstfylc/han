@@ -20,29 +20,34 @@ import { useApp } from "@/state/AppState";
 import { LiveWalkBar } from "@/components/mobile/LiveWalkBar";
 import { InstallAppSheet } from "@/components/mobile/InstallAppSheet";
 
-/** Section pill. Active desktop section shows an accent bottom border (Saf Beyaz · İznik & Lal). */
-const navBtn = (on: boolean, compact: boolean) =>
-  "flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 " +
-  (compact ? "11px" : "14px") +
-  ";border-radius:8px;font-family:inherit;font-size:" +
-  (compact ? "13.5px" : "14px") +
+/** Single-line editorial gallery link (Saf Beyaz · İznik & Lal). */
+const navLinkStyle = (on: boolean, compact: boolean) =>
+  "flex:none;display:inline-flex;align-items:center;gap:6px;height:66px;padding:0 " +
+  (compact ? "10px" : "14px") +
+  ";border-radius:0;font-family:inherit;font-size:" +
+  (compact ? "13.5px" : "14.5px") +
   ";font-weight:" +
-  (on ? "800" : "600") +
-  ";cursor:pointer;white-space:nowrap;border:1px solid " +
-  (on
-    ? "#fff;background:#fff;color:var(--surface-brand, #102030);border-bottom:2.5px solid var(--color-accent)"
-    : "transparent;background:rgba(255,255,255,.10);color:rgba(255,255,255,.88)");
+  (on ? "700" : "500") +
+  ";cursor:pointer;white-space:nowrap;border:none;border-bottom:2px solid " +
+  (on ? "var(--color-accent)" : "transparent") +
+  ";background:transparent;transition:color .16s ease,border-color .16s ease;" +
+  (on ? "color:var(--text-heading)" : "color:var(--text-muted)");
+
+const topCtrlBtn = (active = false) =>
+  "flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 13px;border-radius:999px;border:1px solid " +
+  (active
+    ? "var(--text-heading);background:var(--text-heading);color:var(--text-inverse)"
+    : "var(--border-strong);background:var(--surface-card);color:var(--text-heading)") +
+  ";font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap";
 
 const selStyle =
-  "flex:none;height:32px;max-width:132px;padding:0 8px;border-radius:8px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff";
-const selStyleNarrow =
-  "flex:none;height:32px;min-width:104px;padding:0 8px;border-radius:8px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff";
+  "flex:none;height:36px;max-width:132px;padding:0 10px;border-radius:999px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-heading)";
 
 const mobileTopIconBtn = (active = false) =>
-  "flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:36px;padding:0 10px;border-radius:9px;border:1px solid " +
+  "flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:38px;padding:0 11px;border-radius:11px;border:1px solid " +
   (active
-    ? "#fff;background:#fff;color:var(--surface-brand, #14233f)"
-    : "rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff") +
+    ? "var(--text-heading);background:var(--text-heading);color:var(--text-inverse)"
+    : "var(--border-strong);background:var(--surface-card);color:var(--text-heading)") +
   ";font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap";
 
 export function Shell({ children }: { children: ReactNode }) {
@@ -273,21 +278,21 @@ export function Shell({ children }: { children: ReactNode }) {
         {W(lang, "skip")}
       </a>
 
-      {/* Top Sticky Bar */}
+      {/* Top Sticky Gallery Bar (Saf Beyaz · İznik & Lal) */}
       <div
         style={sx(
-          "position:sticky;top:0;z-index:35;background:radial-gradient(circle at 1px 1px, rgba(255,255,255,.11) 1px, transparent 0) 0 0/16px 16px, var(--surface-brand, var(--color-primary));box-shadow:0 4px 14px rgba(0,0,0,.14)",
+          "position:sticky;top:0;z-index:35;background:var(--surface-glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border-default)",
         )}
       >
         <div style={sx(hdrStyle)}>
           <button
             type="button"
             onClick={() => router.push("/")}
-            style={sx("flex:none;display:flex;align-items:center;gap:8px;background:none;border:none;padding:0;cursor:pointer")}
+            style={sx("flex:none;display:flex;align-items:center;gap:9px;background:none;border:none;padding:0;cursor:pointer")}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/han-mark.svg" alt="" width={28} height={28} style={sx("display:block;border-radius:8px")} />
-            <span className="han-display" style={sx("font-size:21px;font-weight:700;color:#fff;letter-spacing:.01em")}>HAN</span>
+            <img src="/assets/han-mark.svg" alt="" width={30} height={30} style={sx("display:block;border-radius:9px")} />
+            <span className="han-display" style={sx("font-size:21px;font-weight:700;color:var(--text-heading);letter-spacing:-.01em")}>HAN</span>
           </button>
 
           {isPhone ? (
@@ -316,7 +321,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 onClick={() => updateTheme(theme, !dark)}
                 aria-label={dark ? "Açık görünüm" : "Koyu görünüm"}
                 style={sx(
-                  "flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;cursor:pointer",
+                  "flex:none;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-heading);cursor:pointer",
                 )}
               >
                 <Icon name={dark ? "sun" : "moon"} size={15} />
@@ -326,29 +331,37 @@ export function Shell({ children }: { children: ReactNode }) {
                 onClick={() => setMenuOpen(true)}
                 aria-label={lang === "tr" ? "Ayarlar ve Menü" : "Settings & Menu"}
                 style={sx(
-                  "flex:none;display:flex;align-items:center;justify-content:center;gap:4px;height:36px;padding:0 9px;border-radius:9px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer",
+                  "flex:none;display:flex;align-items:center;justify-content:center;gap:5px;height:38px;padding:0 10px;border-radius:11px;border:1px solid " +
+                    (menuOpen
+                      ? "var(--text-heading);background:var(--text-heading);color:var(--text-inverse)"
+                      : "var(--border-strong);background:var(--surface-card);color:var(--text-heading)") +
+                    ";font-family:inherit;font-size:12px;font-weight:700;cursor:pointer",
                 )}
               >
-                <Icon name="menu" size={16} />
+                <Icon name="menu" size={15} />
                 <span>{String(lang).toUpperCase()}</span>
               </button>
             </div>
           ) : (
-            /* Desktop & Tablet Full Navigation + Controls */
+            /* Desktop & Tablet Single-Line Editorial Navigation + Pill Controls */
             <>
-              <div data-han-nav="1" style={sx("flex:1;min-width:0;display:flex;align-items:center;gap:5px;overflow-x:auto")}>
+              <nav
+                data-han-nav="1"
+                aria-label={lang === "tr" ? "Ana gezinme" : "Primary navigation"}
+                style={sx("flex:1;min-width:0;display:flex;align-items:center;gap:2px;overflow-x:auto")}
+              >
                 {sections.map((s) => {
                   const on = section === s.id;
                   return (
-                    <button key={s.id} type="button" onClick={() => go(s.id)} style={sx(navBtn(on, compact))}>
-                      {s.label}
+                    <button key={s.id} type="button" onClick={() => go(s.id)} className="han-nav-link" style={sx(navLinkStyle(on, compact))}>
+                      <span>{s.label}</span>
                       {!compact && !!s.count && (
                         <span
                           style={sx(
-                            "display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;font-size:11.5px;font-weight:700;" +
+                            "display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;" +
                               (on
-                                ? "background:var(--color-primary);color:#fff"
-                                : "background:rgba(255,255,255,.22);color:#fff"),
+                                ? "background:var(--color-accent-soft);color:var(--color-accent)"
+                                : "background:var(--color-primary-soft);color:var(--color-primary)"),
                           )}
                         >
                           {s.count}
@@ -357,7 +370,7 @@ export function Shell({ children }: { children: ReactNode }) {
                     </button>
                   );
                 })}
-              </div>
+              </nav>
 
               <div style={sx(hdrCtlStyle)}>
                 {/* 1-Click Language Strip: TR | EN | RU | AR */}
@@ -365,7 +378,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   role="group"
                   aria-label={wLangLabel}
                   style={sx(
-                    "flex:none;display:inline-flex;align-items:center;gap:2px;height:32px;padding:2px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.10)",
+                    "flex:none;display:inline-flex;align-items:center;gap:2px;height:36px;padding:3px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface-card)",
                   )}
                 >
                   {(["tr", "en", "ru", "ar"] as Lang[]).map((code) => {
@@ -376,10 +389,10 @@ export function Shell({ children }: { children: ReactNode }) {
                         type="button"
                         onClick={() => save({ lang: code })}
                         style={sx(
-                          "height:26px;padding:0 7px;border-radius:6px;border:0;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;" +
+                          "height:28px;padding:0 8px;border-radius:999px;border:0;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;" +
                             (activeLang
-                              ? "background:#fff;color:var(--surface-brand,#14233f)"
-                              : "background:transparent;color:rgba(255,255,255,.88)"),
+                              ? "background:var(--text-heading);color:var(--text-inverse)"
+                              : "background:transparent;color:var(--text-muted)"),
                         )}
                       >
                         {code.toUpperCase()}
@@ -408,11 +421,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   type="button"
                   onClick={startVoiceSearch}
                   title={lang === "tr" ? "Sesle Ara" : "Voice Search"}
-                  style={sx(
-                    "flex:none;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:" +
-                      (listening ? "#fff;color:var(--surface-brand,#14233f)" : "rgba(255,255,255,.10);color:#fff") +
-                      ";font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap",
-                  )}
+                  style={sx(topCtrlBtn(listening))}
                 >
                   <Icon name="mic" size={14} />
                   {lang === "tr" ? "Sesle Ara" : "Voice"}
@@ -423,9 +432,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   type="button"
                   onClick={() => setDoorOpen(true)}
                   title={lang === "tr" ? "Hızlı Kapı / QR Bulucu" : "Quick Door / QR Finder"}
-                  style={sx(
-                    "flex:none;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.10);color:#fff;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap",
-                  )}
+                  style={sx(topCtrlBtn(doorOpen))}
                 >
                   <Icon name="qr" size={14} />
                   {lang === "tr" ? "Kapı Bul" : "Door"}
@@ -437,9 +444,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   onClick={() => setMenuOpen(true)}
                   aria-label={lang === "tr" ? "Ayarlar ve Menü" : "Settings & Menu"}
                   title={lang === "tr" ? "Ayarlar, Döviz, Tema ve B2B Girişi" : "Settings, Currency, Theme & B2B"}
-                  style={sx(
-                    "flex:none;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.10);color:#fff;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap",
-                  )}
+                  style={sx(topCtrlBtn(menuOpen))}
                 >
                   <Icon name="menu" size={15} />
                   <span>{lang === "tr" ? "Menü" : "Menu"}</span>

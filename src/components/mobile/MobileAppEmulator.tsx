@@ -30,11 +30,22 @@ const pk = (o: Record<string, string>, lang: Lang) => o[lang] || o.tr;
 export type EmuScreen = "home" | "map" | "search" | "plan" | "shop" | "work";
 export type EmuOs = "ios" | "android";
 
-export function MobileAppEmulator({ lang }: { lang: Lang }) {
+export interface MobileAppEmulatorProps {
+  lang: Lang;
+  screen?: EmuScreen;
+  onScreenChange?: (screen: EmuScreen) => void;
+}
+
+export function MobileAppEmulator({ lang, screen: controlledScreen, onScreenChange }: MobileAppEmulatorProps) {
   const { state, save, toast } = useApp();
   const router = useRouter();
   const [os, setOs] = useState<EmuOs>("ios");
-  const [screen, setScreen] = useState<EmuScreen>("home");
+  const [internalScreen, setInternalScreen] = useState<EmuScreen>("home");
+  const screen = controlledScreen ?? internalScreen;
+  const setScreen = (next: EmuScreen) => {
+    setInternalScreen(next);
+    onScreenChange?.(next);
+  };
   const [mapSnap, setMapSnap] = useState<SheetSnap>("half");
   const [q, setQ] = useState("");
   const [selectedStoreId, setSelectedStoreId] = useState<string>(
@@ -175,22 +186,22 @@ export function MobileAppEmulator({ lang }: { lang: Lang }) {
           position: "relative",
         }}
       >
-        {/* Top Phone Status Bar & Notch */}
+        {/* Top Phone Status Bar & Notch (Saf Beyaz Galeri) */}
         <div
           style={sx(
-            "flex:none;height:36px;padding:0 16px;background:var(--surface-brand);color:#fff;display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:700;position:relative",
+            "flex:none;height:36px;padding:0 16px;background:var(--surface-card);color:var(--text-heading);border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:700;position:relative",
           )}
         >
           <span>09:41</span>
           {os === "ios" ? (
             <span
               aria-hidden="true"
-              style={sx("width:88px;height:20px;border-radius:999px;background:#000")}
+              style={sx("width:88px;height:20px;border-radius:999px;background:#111315")}
             />
           ) : (
             <span
               aria-hidden="true"
-              style={sx("width:11px;height:11px;border-radius:999px;background:#000")}
+              style={sx("width:11px;height:11px;border-radius:999px;background:#111315")}
             />
           )}
           <span>5G · 94%</span>
@@ -226,18 +237,18 @@ export function MobileAppEmulator({ lang }: { lang: Lang }) {
         <div style={sx("flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:12px;position:relative")}>
           {screen === "home" && (
             <>
-              <div style={sx("padding:14px;border-radius:16px;background:var(--surface-brand);color:#fff")}>
-                <div style={sx("font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--color-accent)")}>
+              <div style={sx("padding:14px;border-radius:16px;background:var(--surface-card);border:1px solid var(--border-strong);box-shadow:var(--shadow-card)")}>
+                <div style={sx("font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--color-primary)")}>
                   SANTRAL HAN · TAHTAKALE
                 </div>
-                <div className="han-display" style={sx("font-size:19px;font-weight:700;margin-top:4px;line-height:1.2")}>
+                <div className="han-display" style={sx("font-size:19px;font-weight:700;color:var(--text-heading);margin-top:4px;line-height:1.2")}>
                   {pk({ tr: "Hangi kata, hangi kapıya?", en: "Which floor, which door?" }, lang)}
                 </div>
                 <div style={sx("display:flex;gap:6px;margin-top:10px")}>
                   <Button size="sm" color="accent" onClick={() => setScreen("plan")}>
                     {pk({ tr: "Rotamı Aç", en: "My Route" }, lang)}
                   </Button>
-                  <Button size="sm" variant="outline" color="secondary" onClick={() => setScreen("map")}>
+                  <Button size="sm" variant="outline" color="primary" onClick={() => setScreen("map")}>
                     {pk({ tr: "Harita", en: "Map" }, lang)}
                   </Button>
                 </div>

@@ -14,17 +14,17 @@
 :root {
   --surface-glass: rgba(255, 255, 255, 0.92);
   --surface-elevated: var(--surface-card);
-  --shadow-float: 0 14px 36px rgba(17, 19, 21, 0.14);
-  --shadow-card: 0 2px 10px rgba(17, 19, 21, 0.045);
+  --shadow-float: 0 18px 42px rgba(17, 19, 21, 0.10), 0 4px 12px rgba(17, 19, 21, 0.04);
+  --shadow-card: 0 1px 3px rgba(17, 19, 21, 0.05), 0 1px 2px rgba(17, 19, 21, 0.03);
   --radius-card: 18px;
   --radius-pill: 999px;
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dark {
-  --surface-glass: rgba(20, 22, 28, 0.90);
-  --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.45);
-  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --surface-glass: color-mix(in srgb, var(--surface-card) 86%, transparent);
+  --shadow-float: 0 18px 44px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28);
 }
 
 /* Smooth 3D Isometric Floor Plan View (respects prefers-reduced-motion) */
@@ -78,6 +78,10 @@
 .han-floating-bar:focus-within {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 4px var(--color-primary-transparent), var(--shadow-float);
+}
+
+.han-nav-link:hover {
+  color: var(--text-heading) !important;
 }
 
 html,

@@ -7,41 +7,41 @@
 
 :root {
   color-scheme: light;
-  /* ---- Brand / Primary (İznik Kobalt) ---- */
+  /* ---- Brand / Primary (İznik Cobalt) ---- */
   --color-primary:             #1b4d7a;
   --color-primary-active:      #13395c;
   --color-primary-soft:        #eef4fa;
-  --color-primary-accent:      #102030;
+  --color-primary-accent:      #10304f;
   --surface-brand:             #102030;
-  --color-primary-transparent: rgba(27,77,122,0.18);
+  --color-primary-transparent: rgba(27,77,122,0.16);
 
-  /* ---- Success (green) ---- */
+  /* ---- Success (Botanical Emerald) ---- */
   --color-success:             #15803d;
-  --color-success-active:      #116631;
-  --color-success-soft:        #eaf7ef;
-  --color-success-accent:      #0d5227;
-  --color-success-transparent: rgba(21,128,61,0.18);
+  --color-success-active:      #116932;
+  --color-success-soft:        #e8f6ee;
+  --color-success-accent:      #14532d;
+  --color-success-transparent: rgba(21,128,61,0.16);
 
-  /* ---- Danger (crimson) ---- */
+  /* ---- Danger (Crimson) ---- */
   --color-danger:              #c81e3a;
-  --color-danger-active:       #a3162e;
-  --color-danger-soft:         #fdf0f2;
-  --color-danger-accent:       #821325;
-  --color-danger-transparent:  rgba(200,30,58,0.18);
+  --color-danger-active:       #a91730;
+  --color-danger-soft:         #fdecef;
+  --color-danger-accent:       #881326;
+  --color-danger-transparent:  rgba(200,30,58,0.16);
 
-  /* ---- Warning (amber) ---- */
+  /* ---- Warning (Amber) ---- */
   --color-warning:             #d98218;
   --color-warning-active:      #b66b10;
-  --color-warning-soft:        #fef6e7;
+  --color-warning-soft:        #fef4e6;
   --color-warning-accent:      #8f530a;
-  --color-warning-transparent: rgba(217,130,24,0.18);
+  --color-warning-transparent: rgba(217,130,24,0.16);
 
   /* ---- Info (blue) ---- */
   --color-info:                #2563eb;
   --color-info-active:         #1d4ed8;
-  --color-info-soft:           #eef4ff;
+  --color-info-soft:           #eff6ff;
   --color-info-accent:         #1e40af;
-  --color-info-transparent:    rgba(37,99,235,0.18);
+  --color-info-transparent:    rgba(37,99,235,0.16);
 
   /* ---- Dark / Light constants ---- */
   --color-dark:                #111315;
@@ -92,9 +92,9 @@
   /* Text */
   --text-heading:          var(--color-coal-900);
   --text-primary:          var(--color-coal-900);
-  --text-body:             var(--color-coal-600);
-  --text-muted:            var(--color-coal-500);
-  --text-placeholder:      var(--color-coal-400);
+  --text-body:             #3d434d;
+  --text-muted:            #666e7a;
+  --text-placeholder:      #9aa1ad;
   --text-disabled:         var(--color-grey-500);
   --text-inverse:          #ffffff;
   --color-primary-inverse: #ffffff;
