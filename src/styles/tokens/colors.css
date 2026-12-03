@@ -1,7 +1,7 @@
 /* ============================================================
-   HAN — COLOR TOKENS (Saf Beyaz · İznik & Lal + 4 Marka Teması × Light/Dark)
+   HAN — COLOR TOKENS (Saf Beyaz · İznik & Kömür + 4 Marka Teması × Light/Dark)
    Light varsayılanı Saf Beyaz (#ffffff) + İznik Kobalt (#1b4d7a) +
-   Kapalıçarşı Lal (#b8293d). Dark modu Obsidian Arduvaz (#0c0d10).
+   Kömür Siyah (#111315). Dark modu Obsidian Arduvaz (#0c0d10).
    Named brand themes in themes.css can override primary/accent cleanly.
    ============================================================ */
 
@@ -51,19 +51,18 @@
   --color-light:               #ffffff;
   --color-light-active:        #f7f8fa;
 
-  /* ---- Warm Orange (kept for uyanik compatibility) ---- */
-  --color-orange:              #b8293d;
-  --color-orange-active:       #961f30;
-  --color-orange-soft:         #fdf0f2;
-  --color-orange-light:        #fdf0f2;
-  --color-orange-transparent:  rgba(184,41,61,0.18);
+  /* ---- Brand accent / CTA (İznik Kobalt) ---- */
+  --color-orange:              #1b4d7a;
+  --color-orange-active:       #13395c;
+  --color-orange-soft:         #eef4fa;
+  --color-orange-light:        #eef4fa;
+  --color-orange-transparent:  rgba(27,77,122,0.18);
 
-  /* ---- Brand accent / CTA (Kapalıçarşı Lal / Garnet Crimson) ---- */
-  --color-accent:              #b8293d;
-  --color-accent-active:       #961f30;
-  --color-accent-soft:         #fdf0f2;
-  --color-accent-accent:       #7a1826;
-  --color-accent-transparent:  rgba(184,41,61,0.18);
+  --color-accent:              #1b4d7a;
+  --color-accent-active:       #13395c;
+  --color-accent-soft:         #eef4fa;
+  --color-accent-accent:       #10304f;
+  --color-accent-transparent:  rgba(27,77,122,0.18);
 
   /* ---- Cool Slate Neutral Grey Ramp ---- */
   --color-grey-50:  #f7f8fa;
@@ -131,16 +130,16 @@
   --surface-brand:             #0c1829;
   --color-primary-transparent: rgba(107,163,214,0.24);
 
-  --color-orange:              #e04f64;
-  --color-orange-active:       #eb6b7d;
-  --color-orange-soft:         #2e151a;
-  --color-orange-light:        #2e151a;
-  --color-orange-transparent:  rgba(224,79,100,0.24);
+  --color-orange:              #2b6cb0;
+  --color-orange-active:       #3b82c4;
+  --color-orange-soft:         #152538;
+  --color-orange-light:        #152538;
+  --color-orange-transparent:  rgba(107,163,214,0.24);
 
-  --color-accent:              #e04f64;
-  --color-accent-active:       #eb6b7d;
-  --color-accent-soft:         #2e151a;
-  --color-accent-transparent:  rgba(224,79,100,0.24);
+  --color-accent:              #2b6cb0;
+  --color-accent-active:       #3b82c4;
+  --color-accent-soft:         #152538;
+  --color-accent-transparent:  rgba(107,163,214,0.24);
 
   --color-success-soft:        #0c2817;
   --color-danger-soft:         #2e141a;
@@ -194,5 +193,5 @@
   --color-warning-accent: #ffd35c;
   --color-danger-accent:  #ff7a90;
   --color-info-accent:    #82b1ff;
-  --color-accent-accent:  #ff8fa0;
+  --color-accent-accent:  #93c5fd;
 }

@@ -17,7 +17,7 @@ export interface ThemeDefinition {
 }
 
 export const THEMES: ThemeDefinition[] = [
-  { id: "han", title: "HAN", desc: "Saf Beyaz · İznik & Lal", primary: "#1B4D7A", accent: "#B8293D" },
+  { id: "han", title: "HAN", desc: "Saf Beyaz · İznik & Kömür", primary: "#1B4D7A", accent: "#111315" },
   { id: "uyanik", title: "Uyanık", desc: "Lacivert + turuncu · kanonik", primary: "#1F3864", accent: "#E08A2B" },
   { id: "mansis", title: "Mansis", desc: "Navy + cyan · premium SaaS", primary: "#0A6EEB", accent: "#0EA0BE" },
   { id: "okyanus", title: "Okyanus", desc: "Teal + mercan · örnek", primary: "#0F6E78", accent: "#F2674B" },

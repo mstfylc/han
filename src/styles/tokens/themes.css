@@ -204,29 +204,29 @@
 }
 
 /* ============================================================
-   HAN — Saf Beyaz · İznik Kobalt & Kapalıçarşı Lal (Varsayılan)
-   Marka katmanı: primary #1b4d7a İznik Kobalt, accent #b8293d Lal.
-   Koyu mod (Obsidian): #6ba3d6 + #e04f64.
+   HAN — Saf Beyaz · İznik Kobalt & Kömür Siyah (Varsayılan)
+   Marka katmanı: primary #1b4d7a İznik Kobalt, accent #1b4d7a / Kömür #111315.
+   Koyu mod (Obsidian): #6ba3d6 + #2b6cb0.
    ============================================================ */
 [data-theme="han"] {
   --color-primary:             #1b4d7a;
   --color-primary-active:      #13395c;
   --color-primary-soft:        #eef4fa;
-  --color-primary-accent:      #102030;
+  --color-primary-accent:      #10304f;
   --surface-brand:             #102030;
   --color-primary-inverse:     #ffffff;
   --color-primary-transparent: rgba(27,77,122,0.18);
 
-  --color-orange:              #b8293d;
-  --color-orange-active:       #961f30;
-  --color-orange-soft:         #fdf0f2;
-  --color-orange-light:        #fdf0f2;
-  --color-orange-transparent:  rgba(184,41,61,0.18);
-  --color-accent:              #b8293d;
-  --color-accent-active:       #961f30;
-  --color-accent-soft:         #fdf0f2;
-  --color-accent-transparent:  rgba(184,41,61,0.18);
-  --color-accent-accent:       #7a1826;
+  --color-orange:              #1b4d7a;
+  --color-orange-active:       #13395c;
+  --color-orange-soft:         #eef4fa;
+  --color-orange-light:        #eef4fa;
+  --color-orange-transparent:  rgba(27,77,122,0.18);
+  --color-accent:              #1b4d7a;
+  --color-accent-active:       #13395c;
+  --color-accent-soft:         #eef4fa;
+  --color-accent-transparent:  rgba(27,77,122,0.18);
+  --color-accent-accent:       #10304f;
   --color-accent-inverse:      #ffffff;
 
   --text-link:                 #1b4d7a;
@@ -241,16 +241,16 @@
   --color-primary-inverse:     #ffffff;
   --color-primary-transparent: rgba(107,163,214,0.24);
 
-  --color-orange:              #e04f64;
-  --color-orange-active:       #eb6b7d;
-  --color-orange-soft:         #2e151a;
-  --color-orange-light:        #2e151a;
-  --color-orange-transparent:  rgba(224,79,100,0.24);
-  --color-accent:              #e04f64;
-  --color-accent-active:       #eb6b7d;
-  --color-accent-soft:         #2e151a;
-  --color-accent-transparent:  rgba(224,79,100,0.24);
-  --color-accent-accent:       #ff8fa0;
+  --color-orange:              #2b6cb0;
+  --color-orange-active:       #3b82c4;
+  --color-orange-soft:         #152538;
+  --color-orange-light:        #152538;
+  --color-orange-transparent:  rgba(107,163,214,0.24);
+  --color-accent:              #2b6cb0;
+  --color-accent-active:       #3b82c4;
+  --color-accent-soft:         #152538;
+  --color-accent-transparent:  rgba(107,163,214,0.24);
+  --color-accent-accent:       #93c5fd;
   --color-accent-inverse:      #ffffff;
 
   --text-link:                 #6ba3d6;
